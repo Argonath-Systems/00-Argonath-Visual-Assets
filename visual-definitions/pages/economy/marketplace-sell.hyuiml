@@ -1,0 +1,4 @@
+{{@component:layouts/marketplace-layout
+    activeTab=sell
+    playerGold=1,234
+}}

@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Layout Module
+   Handles page skeletons, grids, and main containers
+   ========================================================================== */
+
+/* Main Character Panel - Master Layout */
+.layout-main-panel {
+    width: 900px;
+    height: 700px;
+    background-color: #1a1a26; /* Dark background */
+    border: 2px solid #d4a017; /* Gold border */
+    padding: 0;
+}
+
+.main-panel-header {
+    width: 100%;
+    height: 32px;
+    background-color: #2d241e; /* Ink dark */
+    text-align: left;
+    vertical-align: center;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-bottom: 2px solid #5a4f45;
+}
+
+.main-panel-title {
+    font-size: 18px;
+    color: #e8c44a; /* Light gold */
+    font-weight: bold;
+    flex-weight: 1;
+}
+
+.main-panel-close {
+    width: 24px;
+    height: 24px;
+    background-color: #8b3a3a;
+    color: #ffffff;
+    font-size: 14px;
+    text-align: center;
+    vertical-align: center;
+}
+
+.main-panel-tabs {
+    width: 100%;
+    height: 60px;
+    background-color: #000000(0.5);
+    text-align: left;
+    padding: 5px;
+    padding-left: 10px;
+    gap: 5px;
+    z-index: 100; /* Ensure dropdowns appear on top if z-index supported, otherwise order matters */
+}
+
+/* Tab Button with Dropdown logic */
+.tab-button-group {
+    width: 110px;
+    height: 200px; /* Tall enough to hold dropdown without clipping if overflow visible */
+    /* Note: HyUI clips content usually, so dropdowns might need to be outside */
+}
+
+/* 
+   HyUI doesn't support z-index or overflow:visible easily for dropdowns escaping containers 
+   in all builders. If GroupBuilder clips, we might need a different strategy.
+   For now, we assume the dropdowns are overlays or part of the flow.
+   Alternative: Calculate layout so dropdown sits below.
+*/
+
+.tab-button {
+    width: 100px;
+    height: 48px;
+    background-color: #4a3f35;
+    border: 1px solid #6b5d4f;
+    text-align: left;
+    padding: 5px;
+    vertical-align: center;
+    margin-bottom: 2px;
+}
+
+.tab-button.active {
+    background-color: #6b5d4f;
+    border-color: #d4a017;
+}
+
+.tab-icon {
+    font-size: 20px;
+    margin-right: 5px;
+}
+
+.tab-label {
+    font-size: 14px;
+    color: #f4e8d0;
+    flex-weight: 1;
+}
+
+.dropdown-indicator {
+    font-size: 10px;
+    color: #999999;
+}
+
+.tab-dropdown-menu {
+    width: 150px;
+    background-color: #2d241e;
+    border: 1px solid #d4a017;
+    padding: 5px;
+    position: absolute; /* If supported, otherwise relying on flow */
+}
+
+.dropdown-item {
+    width: 100%;
+    height: 30px;
+    text-align: left;
+    padding: 4px;
+    margin-bottom: 2px;
+    background-color: #000000(0.3);
+    vertical-align: center;
+}
+
+.dropdown-item:hover {
+    background-color: #4a3f35;
+}
+
+.main-content-area {
+    width: 100%;
+    height: 100%; /* Fill remaining */
+    background-color: #15151e;
+    padding: 10px;
+    flex-weight: 1; /* Takes remaining space */
+}

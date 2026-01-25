@@ -1,0 +1,171 @@
+<!-- 
+    Step 2: Appearance Customization 
+    Features: Tabbed Interface (Horizontal Wizard), Detailed Options, Preview
+-->
+<style>
+    .appearance-wrapper {
+        layout-mode: Left;
+        width: 100%;
+        height: 100%;
+        gap: 16;
+        padding: 0 16;
+    }
+    
+    .options-pane {
+        width: 400; /* Fixed width for options */
+        height: 100%;
+        layout-mode: Top;
+        background-color: #1e1e2e;
+        border: 1px solid #4a4a5a;
+    }
+    
+    .preview-pane {
+        flex-weight: 1; /* Preview takes remaining space */
+        height: 100%;
+        layout-mode: Top;
+        horizontal-align: Center;
+        vertical-align: Center;
+        background-color: #151520;
+    }
+    
+    /* Horizontal Tabs / Wizard */
+    .wizard-tabs {
+        layout-mode: Left;
+        width: 100%;
+        height: 48;
+        background-color: #2a2a3e;
+        border-bottom: 1px solid #4a4a5a;
+    }
+    
+    .tab-item {
+        flex-weight: 1;
+        height: 100%;
+        vertical-align: Center;
+        horizontal-align: Center;
+        color: #888;
+        background-color: #2a2a3e;
+    }
+    
+    .tab-item:hover {
+        background-color: #353545;
+        cursor: pointer;
+    }
+    
+    .tab-item.active {
+        color: #d4a017;
+        font-weight: bold;
+        border-bottom: 2px solid #d4a017;
+        background-color: #1e1e2e;
+    }
+    
+    .scroll-content {
+        layout-mode: Top;
+        width: 100%;
+        flex-weight: 1;
+        padding: 16;
+        gap: 16;
+        overflow-y: auto; /* Handle overflow */
+    }
+    
+    .section-label {
+        color: #d4a017;
+        font-size: 14;
+        font-weight: bold;
+        margin-bottom: 8;
+        border-bottom: 1px solid #444;
+        padding-bottom: 4;
+        width: 100%;
+    }
+    
+    .control-row {
+        layout-mode: Top;
+        gap: 6;
+        margin-bottom: 12;
+    }
+    
+    .swatch-grid {
+        layout-mode: Left;
+        flex-wrap: wrap; 
+        gap: 8;
+        width: 100%;
+        /* Fallback for no flex-wrap: set height and allow overflow or use rows */
+        height: 80; 
+    }
+    
+    .color-swatch {
+        width: 32;
+        height: 32;
+        border: 1px solid #555;
+    }
+    
+    .color-swatch.selected {
+        border: 2px solid #fff;
+    }
+
+</style>
+
+<div class="appearance-wrapper">
+
+    <!-- Options Column -->
+    <div class="options-pane">
+        
+        <!-- Horizontal Category Tabs -->
+        <nav class="wizard-tabs">
+            <button class="tab-item active" id="tab-body">BODY</button>
+            <button class="tab-item" id="tab-head">FACE</button>
+            <button class="tab-item" id="tab-hair">HAIR</button>
+            <button class="tab-item" id="tab-style">STYLE</button>
+        </nav>
+        
+        <!-- Scrollable Options Area (Body Tab Active Mock) -->
+        <div class="scroll-content" id="options-body">
+            
+            <p class="section-label">PHYSIQUE</p>
+            
+            <div class="control-row">
+                <p style="color: #ccc; font-size: 12;">Height</p>
+                <input type="range" class="c-slider" min="0" max="100" value="50" style="width: 100%;" />
+            </div>
+            
+            <div class="control-row">
+                <p style="color: #ccc; font-size: 12;">Build (Musculature)</p>
+                <input type="range" class="c-slider" min="0" max="100" value="50" style="width: 100%;" />
+            </div>
+            
+            <div class="control-row">
+                <p style="color: #ccc; font-size: 12;">Weight</p>
+                <input type="range" class="c-slider" min="0" max="100" value="50" style="width: 100%;" />
+            </div>
+            
+            <p class="section-label" style="margin-top: 16;">SKIN TONE</p>
+            
+            <div class="swatch-grid">
+                <div class="color-swatch" style="background-color: #f8c090;"></div>
+                <div class="color-swatch selected" style="background-color: #e0ac69;"></div>
+                <div class="color-swatch" style="background-color: #c68642;"></div>
+                <div class="color-swatch" style="background-color: #8d5524;"></div>
+                <div class="color-swatch" style="background-color: #5d3515;"></div>
+                <div class="color-swatch" style="background-color: #3b2219;"></div>
+                <div class="color-swatch" style="background-color: #2e1d16;"></div>
+                <div class="color-swatch" style="background-color: #4a3b32;"></div>
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <!-- Preview Column -->
+    <div class="preview-pane">
+        <div style="layout-mode: Top; horizontal-align: Center; vertical-align: Center; gap: 16;">
+            <img src="icons/preview_elf_custom.png" style="height: 400; width: 250; padding: 10;" />
+            
+            <div style="layout-mode: Left; gap: 16;">
+                <button class="c-button secondary">↺ Rotate L</button>
+                <button class="c-button secondary">Rotate R ↻</button>
+            </div>
+            
+            <button class="c-button secondary small" style="margin-top: 20;">Randomize Appearance</button>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,127 @@
+<!-- 
+    Layout: Main Character Panel 
+    Reference: layouts/main-character-panel.definition.md
+-->
+
+<div class="layout-main-panel" data-hyui-title="Main Character Panel">
+    
+    <!-- Header -->
+    <div class="main-panel-header">
+        <p class="main-panel-title">CHARACTER PANEL</p>
+        <div style="flex-weight: 1;"></div> <!-- Spacer -->
+        <button class="main-panel-close" id="btn-close">X</button>
+    </div>
+
+    <style>
+        .tab-sub-navigation {
+            layout-mode: horizontal; 
+            gap: 5px;
+            padding: 5px;
+            background-color: #000000(0.3);
+            margin-bottom: 10px;
+            anchor-width: 100%;
+            vertical-align: center;
+        }
+        .page-content-wrapper {
+            padding: 10px;
+        }
+    </style>
+
+    <!-- Tab Bar -->
+    {{@main_navigation_tabs}}
+
+    <!-- Inventory Tab -->
+    <div id="content-inventory" class="tab-content" data-hyui-tab-id="inventory">
+        <div class="tab-sub-navigation">
+            <button class="dropdown-item" id="btn-page-equipment"><p class="tab-icon">🗡️</p><p class="tab-label">Equipment</p></button>
+            <button class="dropdown-item" id="btn-page-bags"><p class="tab-icon">🎒</p><p class="tab-label">Bags</p></button>
+            <button class="dropdown-item" id="btn-page-currency"><p class="tab-icon">💰</p><p class="tab-label">Currency</p></button>
+            <button class="dropdown-item" id="btn-page-cosmetics"><p class="tab-icon">👗</p><p class="tab-label">Cosmetics</p></button>
+        </div>
+        <div class="page-content-wrapper">
+             <p style="text-align: center; color: #6b5d4f;">Inventory Page Content</p>
+        </div>
+    </div>
+
+    <!-- Quest Tab -->
+    <div id="content-quest" class="tab-content" data-hyui-tab-id="quest">
+        <div class="tab-sub-navigation">
+            <button class="dropdown-item" id="btn-page-questbook"><p class="tab-icon">📖</p><p class="tab-label">Quest Book</p></button>
+            <button class="dropdown-item" id="btn-page-questdesigner"><p class="tab-icon">✏️</p><p class="tab-label">Quest Designer</p></button>
+        </div>
+        <div class="page-content-wrapper">
+             <p style="text-align: center; color: #6b5d4f;">Quest Log Content</p>
+        </div>
+    </div>
+
+    <!-- Social Tab -->
+    <div id="content-social" class="tab-content" data-hyui-tab-id="social">
+        <div class="tab-sub-navigation">
+            <button class="dropdown-item" id="btn-page-friends"><p class="tab-icon">👫</p><p class="tab-label">Friends</p></button>
+            <button class="dropdown-item" id="btn-page-guild"><p class="tab-icon">🏛️</p><p class="tab-label">Guild</p></button>
+            <button class="dropdown-item" id="btn-page-housing"><p class="tab-icon">🏠</p><p class="tab-label">Housing</p></button>
+        </div>
+        <div class="page-content-wrapper">
+             <p style="text-align: center; color: #6b5d4f;">Social Panel Content</p>
+        </div>
+    </div>
+
+    <!-- Faction Tab -->
+    <div id="content-faction" class="tab-content" data-hyui-tab-id="faction">
+        <div class="tab-sub-navigation">
+            <button class="dropdown-item" id="btn-page-reputation"><p class="tab-icon">⭐</p><p class="tab-label">Reputation</p></button>
+            <button class="dropdown-item" id="btn-page-war"><p class="tab-icon">⚔️</p><p class="tab-label">War</p></button>
+        </div>
+        <div class="page-content-wrapper">
+             <p style="text-align: center; color: #6b5d4f;">Faction Content</p>
+        </div>
+    </div>
+
+    <!-- Map Tab -->
+    <div id="content-map" class="tab-content" data-hyui-tab-id="map">
+        <div class="tab-sub-navigation">
+            <button class="dropdown-item" id="btn-page-worldmap"><p class="tab-icon">🌍</p><p class="tab-label">World Map</p></button>
+            <button class="dropdown-item" id="btn-page-zonemap"><p class="tab-icon">📍</p><p class="tab-label">Zone Map</p></button>
+            <button class="dropdown-item" id="btn-page-discovered"><p class="tab-icon">🔍</p><p class="tab-label">Discovered</p></button>
+        </div>
+        <div class="page-content-wrapper">
+             <p style="text-align: center; color: #6b5d4f;">Map Content</p>
+        </div>
+    </div>
+
+    <!-- Work Tab -->
+    <div id="content-work" class="tab-content" data-hyui-tab-id="work">
+        <div class="tab-sub-navigation">
+            <button class="dropdown-item" id="btn-page-professions"><p class="tab-icon">📊</p><p class="tab-label">Professions</p></button>
+            <button class="dropdown-item" id="btn-page-recipes"><p class="tab-icon">🥘</p><p class="tab-label">Recipes</p></button>
+        </div>
+        <div class="page-content-wrapper">
+             <p style="text-align: center; color: #6b5d4f;">Work Content</p>
+        </div>
+    </div>
+
+    <!-- Dungeon Tab -->
+    <div id="content-dungeon" class="tab-content" data-hyui-tab-id="dungeon">
+        <div class="tab-sub-navigation">
+            <button class="dropdown-item" id="btn-page-finder"><p class="tab-icon">🔎</p><p class="tab-label">Group Finder</p></button>
+            <button class="dropdown-item" id="btn-page-journal"><p class="tab-icon">📓</p><p class="tab-label">Journal</p></button>
+        </div>
+        <div class="page-content-wrapper">
+             <p style="text-align: center; color: #6b5d4f;">Dungeon Content</p>
+        </div>
+    </div>
+
+    <!-- More Tab -->
+    <div id="content-more" class="tab-content" data-hyui-tab-id="more">
+        <div class="tab-sub-navigation">
+            <button class="dropdown-item" id="btn-page-achievements"><p class="tab-icon">🏆</p><p class="tab-label">Achievements</p></button>
+            <button class="dropdown-item" id="btn-page-mounts"><p class="tab-icon">🐎</p><p class="tab-label">Mounts</p></button>
+            <button class="dropdown-item" id="btn-page-pets"><p class="tab-icon">🐕</p><p class="tab-label">Pets</p></button>
+            <button class="dropdown-item" id="btn-page-pvp"><p class="tab-icon">⚔️</p><p class="tab-label">PvP</p></button>
+        </div>
+        <div class="page-content-wrapper">
+             <p style="text-align: center; color: #6b5d4f;">More Content</p>
+        </div>
+    </div>
+
+</div>

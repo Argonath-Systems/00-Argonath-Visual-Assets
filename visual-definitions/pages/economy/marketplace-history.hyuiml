@@ -1,0 +1,4 @@
+{{@component:layouts/marketplace-layout
+    activeTab=history
+    playerGold=1,234
+}}

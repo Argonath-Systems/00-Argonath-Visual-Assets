@@ -1,0 +1,48 @@
+<!-- 
+    HUD Widget: Secondary Toolbar
+    Domain: 07-Combat
+    See: secondary-toolbar.definition.md
+-->
+<div class="hud-secondary-toolbar" data-hyui-layer="hud">
+    <!-- Slot Container -->
+    <div class="secondary-toolbar-wrapper">
+        <div class="toolbar-slots">
+            {{#each slots}}
+            <div class="action-slot" data-slot="{{$index}}" data-bound="Shift+{{$key}}">
+                <!-- Content: Either an Ability Icon or an Item -->
+                {{#if itemId}}
+                    <span class="item-icon" data-hyui-item-id="{{$itemId}}"></span>
+                    <p class="slot-stack-count">x{{$count}}</p>
+                {{else}}
+                    <!-- Assuming $icon is a path for abilities -->
+                    <img class="ability-icon" src="{{$icon}}" />
+                {{/if}}
+
+                <!-- Cooldown Overlay -->
+                {{#if cooldown > 0}}
+                <div class="slot-cooldown-overlay" style="visibility: visible;">
+                    <p class="slot-cooldown-text">{{$cooldown}}</p>
+                </div>
+                {{/if}}
+
+                <!-- Keybinding Label -->
+                <p class="slot-keybind">S{{$key}}</p>
+            </div>
+            {{/each}}
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="toolbar-controls">
+        <div class="page-selector">
+            <button class="page-btn {{#if currentPage == 1}}active{{/if}}" data-page="1">l</button>
+            <button class="page-btn {{#if currentPage == 2}}active{{/if}}" data-page="2">ll</button>
+            <button class="page-btn {{#if currentPage == 3}}active{{/if}}" data-page="3">lll</button>
+        </div>
+        
+        <button id="btn-lock" class="control-btn c-button">
+            {{#if isLocked}}Unlock{{else}}Lock{{/if}}
+        </button>
+        <button id="btn-config" class="control-btn c-button">opt</button>
+    </div>
+</div>

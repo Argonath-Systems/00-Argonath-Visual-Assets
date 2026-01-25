@@ -1,0 +1,167 @@
+/* ==========================================================================
+   LOTR Theme - Design Tokens
+   Single source of truth for all visual values
+   ========================================================================== */
+
+:root {
+  /* ========================================================================
+     COLORS - Middle-earth Palette
+     ======================================================================== */
+  
+  /* Core Theme Colors */
+  --lotr-parchment: #f4e8d0;
+  --lotr-parchment-dark: #d4c4a8;
+  --lotr-parchment-light: #faf5eb;
+  --lotr-ink: #2d241e;
+  --lotr-ink-light: #4a3f35;
+  
+  /* Metallic Accents */
+  --lotr-gold: #d4a017;
+  --lotr-gold-light: #e8c44a;
+  --lotr-gold-dark: #a67c00;
+  --lotr-silver: #c0c0c0;
+  --lotr-silver-light: #e0e0e0;
+  --lotr-bronze: #cd7f32;
+  --lotr-mithril: #e8f4f8;
+  
+  /* Faction Colors */
+  --faction-gondor: #3a5f8f;
+  --faction-rohan: #5a7d4e;
+  --faction-rivendell: #8b7ba8;
+  --faction-moria: #4a4a4a;
+  --faction-mordor: #8b0000;
+  --faction-shire: #e6c35f;
+  --faction-isengard: #2d2d2d;
+  --faction-lothlorien: #9db86a;
+  
+  /* Semantic Colors */
+  --color-success: #4a7c3f;
+  --color-warning: #c9a227;
+  --color-danger: #8b3a3a;
+  --color-info: #4a6a8f;
+  --color-muted: #6b5d4f;
+  
+  /* Rarity Colors */
+  --rarity-common: #9d9d9d;
+  --rarity-uncommon: #1eff00;
+  --rarity-rare: #0070dd;
+  --rarity-epic: #a335ee;
+  --rarity-legendary: #ff8000;
+  --rarity-mythic: #e6cc80;
+  
+  /* Background Colors */
+  --bg-screen: #1a1a26;
+  --bg-screen-overlay: #000000;
+  --bg-panel: #2a2a3e;
+  --bg-panel-dark: #1e1e2e;
+  --bg-panel-light: #3a3a4e;
+  --bg-input: #1a1a2e;
+  --bg-hover: #3a3a5e;
+  --bg-active: #4a4a6e;
+  --bg-disabled: #2a2a3e;
+  
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  --text-muted: #666666;
+  --text-accent: #d4a017;
+  --text-link: #6a9fd4;
+  --text-danger: #ff6b6b;
+  --text-success: #6bff6b;
+  
+  /* Border Colors */
+  --border-default: #4a4a5a;
+  --border-light: #5a5a6a;
+  --border-accent: #d4a017;
+  --border-focus: #e8c44a;
+  
+  /* ========================================================================
+     SPACING - Consistent spacing scale
+     ======================================================================== */
+  
+  --space-0: 0;
+  --space-1: 2;
+  --space-2: 4;
+  --space-3: 8;
+  --space-4: 12;
+  --space-5: 16;
+  --space-6: 20;
+  --space-7: 24;
+  --space-8: 32;
+  --space-9: 40;
+  --space-10: 48;
+  --space-11: 56;
+  --space-12: 64;
+  
+  /* Named Spacing */
+  --spacing-xs: 4;
+  --spacing-sm: 8;
+  --spacing-md: 16;
+  --spacing-lg: 24;
+  --spacing-xl: 32;
+  --spacing-2xl: 48;
+  
+  /* ========================================================================
+     TYPOGRAPHY
+     ======================================================================== */
+  
+  /* Font Sizes */
+  --font-size-xs: 10;
+  --font-size-sm: 12;
+  --font-size-base: 14;
+  --font-size-md: 16;
+  --font-size-lg: 18;
+  --font-size-xl: 22;
+  --font-size-2xl: 26;
+  --font-size-3xl: 32;
+  --font-size-4xl: 40;
+  
+  /* ========================================================================
+     SIZING - Common element sizes
+     ======================================================================== */
+  
+  /* Icons */
+  --icon-size-xs: 12;
+  --icon-size-sm: 16;
+  --icon-size-md: 24;
+  --icon-size-lg: 32;
+  --icon-size-xl: 48;
+  
+  /* Item Slots */
+  --slot-size-sm: 32;
+  --slot-size-md: 48;
+  --slot-size-lg: 64;
+  
+  /* Buttons */
+  --button-height-sm: 24;
+  --button-height-md: 32;
+  --button-height-lg: 40;
+  
+  /* Containers */
+  --container-width-sm: 300;
+  --container-width-md: 450;
+  --container-width-lg: 600;
+  --container-width-xl: 800;
+  
+  /* Progress Bars */
+  --progress-height-sm: 8;
+  --progress-height-md: 16;
+  --progress-height-lg: 24;
+  
+  /* ========================================================================
+     OPACITY
+     ======================================================================== */
+  
+  --opacity-overlay: 0.7;
+  --opacity-hover: 0.85;
+  --opacity-disabled: 0.5;
+  --opacity-muted: 0.6;
+  
+  /* ========================================================================
+     ANIMATION (for reference, not directly usable in HyUI)
+     ======================================================================== */
+  
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}

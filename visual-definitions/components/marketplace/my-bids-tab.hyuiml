@@ -1,0 +1,69 @@
+<div class="history-container">
+    
+    <!-- TOP: My Active Bids -->
+    <div class="history-section">
+        <p class="section-label">My Active Bids</p>
+        <div class="listing-table">
+            <div class="table-header">
+                <span class="col-header col-icon"></span>
+                <span class="col-header col-item">Item Name</span>
+                <span class="col-header col-price">My Bid</span>
+                <span class="col-header col-price">Current</span>
+                <span class="col-header" style="width: 80;">Time Left</span>
+                <span class="col-header" style="width: 100;">Status</span>
+            </div>
+            
+            <div class="listing-row">
+                <div class="col-icon"><img src="icons/sword_mithril.png" width="32" height="32"/></div>
+                <div class="col-item"><p class="item-name">Mithril Sword</p></div>
+                <div class="col-price"><p class="item-price">460g</p></div>
+                <div class="col-price"><p class="item-price">460g</p></div>
+                <div style="width: 80;"><p style="color:#aaa; font-size: 12;">2h 15m</p></div>
+                <div style="width: 100;"><span class="status-badge status-winning">Winning</span></div>
+            </div>
+            
+            <div class="listing-row">
+                 <div class="col-icon"><img src="icons/shield_rohan.png" width="32" height="32"/></div>
+                <div class="col-item"><p class="item-name">Rohan Shield</p></div>
+                 <div class="col-price"><p class="item-price">200g</p></div>
+                <div class="col-price"><p class="item-price" style="color:red;">220g</p></div>
+                <div style="width: 80;"><p style="color:#aaa; font-size: 12;">5m 30s</p></div>
+                <div style="width: 100;"><span class="status-badge status-outbid">Outbid</span></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- BOTTOM: My Auctions -->
+    <div class="history-section">
+        <p class="section-label">My Auctions</p>
+        <div class="listing-table">
+            <div class="table-header">
+                <span class="col-header col-icon"></span>
+                <span class="col-header col-item">Item Name</span>
+                <span class="col-header col-price">Current Bid</span>
+                <span class="col-header col-price">Buyout</span>
+                <span class="col-header" style="width: 80;">Time Left</span>
+                <span class="col-header" style="width: 100;">Status</span>
+            </div>
+            
+            <div class="listing-row">
+                <div class="col-icon"><img src="icons/potion_health.png" width="32" height="32"/></div>
+                <div class="col-item"><p class="item-name">Greater Healing Potion (x5)</p></div>
+                 <div class="col-price"><p class="item-price">45g</p></div>
+                <div class="col-price"><p class="item-price">60g</p></div>
+                <div style="width: 80;"><p style="color:#aaa; font-size: 12;">12h</p></div>
+                <div style="width: 100;"><span class="status-badge status-active" style="background-color:#444; color:#ddd;">Active</span></div>
+            </div>
+            
+            <div class="listing-row">
+                <div class="col-icon"><img src="icons/helmet_iron.png" width="32" height="32"/></div>
+                <div class="col-item"><p class="item-name">Iron Helmet</p></div>
+                 <div class="col-price"><p class="item-price">120g</p></div>
+                <div class="col-price"><p class="item-price">-</p></div>
+                <div style="width: 80;"><p style="color:#aaa; font-size: 12;">Ended</p></div>
+                <div style="width: 100;"><span class="status-badge status-sold">Sold</span></div>
+            </div>
+        </div>
+    </div>
+
+</div>

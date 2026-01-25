@@ -1,0 +1,141 @@
+<div class="browse-tab-root">
+    
+    <!-- Top: Search Bar -->
+    <div class="browse-search-header">
+         <div class="search-wrapper">
+            <input type="text" id="search-query" class="c-input search" placeholder="Search for items..." />
+         </div>
+         <button id="btn-search" class="c-button primary">Search</button>
+    </div>
+
+    <!-- Bottom: Split View (Filters | Listings | Details) -->
+    <div class="browse-content-split">
+        
+        <!-- Left: Filters Sidebar -->
+        <div class="browse-filter-sidebar">
+             <div class="filter-group">
+                 <p class="filter-label">Category</p>
+                 <select class="c-dropdown market-dropdown">
+                    <option>All Categories</option>
+                    <option>Weapons</option>
+                    <option>Armor</option>
+                    <option>Consumables</option>
+                 </select>
+             </div>
+             
+             <div class="filter-group">
+                 <p class="filter-label">Rarity</p>
+                 <select class="c-dropdown market-dropdown">
+                    <option>All Rarities</option>
+                    <option>Common</option>
+                    <option>Rare</option>
+                    <option>Epic</option>
+                 </select>
+             </div>
+        </div>
+
+        <!-- Center: Listings -->
+        <div class="browse-listings-area">
+             <div class="listing-table">
+                <div class="table-header">
+                    <span class="col-header col-icon"></span>
+                    <span class="col-header col-item">Item Name</span>
+                    <span class="col-header col-seller">Seller</span>
+                    <span class="col-header col-price">Current Bid</span>
+                </div>
+                
+                <!-- Sample Rows -->
+                <div class="listing-row selected">
+                    <div class="col-icon">
+                        <img src="icons/sword_mithril.png" width="32" height="32"/>
+                    </div>
+                    <div class="col-item">
+                        <p class="item-name">Mithril Sword</p>
+                    </div>
+                    <div class="col-seller">
+                        <p class="item-seller">GandalfTheGreat</p>
+                    </div>
+                    <div class="col-price">
+                        <p class="item-price">450g</p>
+                    </div>
+                </div>
+                
+                <div class="listing-row">
+                    <div class="col-icon">
+                        <img src="icons/bow_elven.png" width="32" height="32"/>
+                    </div>
+                    <div class="col-item">
+                        <p class="item-name">Elven Bow of Light</p>
+                    </div>
+                    <div class="col-seller">
+                        <p class="item-seller">LegolasFan99</p>
+                    </div>
+                    <div class="col-price">
+                        <p class="item-price">1,200g</p>
+                    </div>
+                </div>
+                
+                <div class="listing-row">
+                     <div class="col-icon">
+                        <img src="icons/potion_health.png" width="32" height="32"/>
+                    </div>
+                    <div class="col-item">
+                        <p class="item-name">Greater Healing Potion</p>
+                    </div>
+                    <div class="col-seller">
+                        <p class="item-seller">AlchemistJoe</p>
+                    </div>
+                    <div class="col-price">
+                        <p class="item-price">50g</p>
+                    </div>
+                </div>
+                 <div class="listing-row">
+                     <div class="col-icon">
+                        <img src="icons/shield_rohan.png" width="32" height="32"/>
+                    </div>
+                    <div class="col-item">
+                        <p class="item-name">Rohan Shield</p>
+                    </div>
+                    <div class="col-seller">
+                        <p class="item-seller">EowynStark</p>
+                    </div>
+                    <div class="col-price">
+                        <p class="item-price">220g</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Details Sidebar (Reused) -->
+        <div class="browse-sidebar">
+            <div class="detail-header">
+                <img src="icons/sword_mithril_large.png" class="item-large-icon" />
+                <div class="item-title-block">
+                    <p class="detail-name">Mithril Sword</p>
+                    <p class="detail-type">Epic One-Handed Sword</p>
+                </div>
+            </div>
+            
+            <div class="detail-stats">
+                <p style="color:#aaa; font-style:italic; margin-bottom:8;">Description:</p>
+                <p style="color:#ddd; font-size:12; margin-bottom:16;">A blade forged by the dwarves of Khazad-dûm. Only lightness beats its sharpness.</p>
+                
+                <p style="color:#aaa; font-style:italic; margin-bottom:8;">Stats:</p>
+                <p style="color:#fff; font-size:13;">+45 Physical Damage</p>
+                <p style="color:#fff; font-size:13;">+10 Attack Speed</p>
+            </div>
+            
+            <div class="bid-section">
+                <p class="current-bid-label">Current Highest Bid</p>
+                <p class="current-bid-value">450 Gold</p>
+                
+                <div class="bid-controls">
+                    <input type="number" class="c-input bid-input" value="460" />
+                    <button class="c-button bid-button">BID</button>
+                </div>
+                <p style="font-size:10; color:#888; text-align:center; margin-top:4;">Minimum bid increment: 10g</p>
+            </div>
+        </div>
+
+    </div>
+</div>

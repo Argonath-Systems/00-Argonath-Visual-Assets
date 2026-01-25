@@ -1,0 +1,30 @@
+@startuml
+skinparam componentStyle rectangle
+skinparam backgroundColor #FEFEFE
+skinparam component {
+    BackgroundColor<<framework>> #85C1E2
+    BorderColor #3C7FC0
+}
+
+title Condition Framework - Component Architecture
+
+package "SF-03: Condition Framework" <<framework>> {
+    [Core Condition Interface] as CCI
+    [Built-in Conditions] as BC
+    [Condition Context] as CC
+    [YAML/JSON Serialization] as YAML
+    [Debug & Tracing] as DEBUG
+}
+
+note right of CCI
+  Evaluates gameplay conditions
+  Extensible architecture
+  Debug mode support
+end note
+
+BC --> CCI
+CC --> CCI
+YAML --> CCI
+DEBUG --> CCI
+
+@enduml

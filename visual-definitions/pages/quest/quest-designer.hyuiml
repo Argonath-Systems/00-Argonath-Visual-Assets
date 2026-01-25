@@ -1,0 +1,149 @@
+<div class="container quest-designer-page" data-hyui-title="Quest Designer">
+    
+    <!-- Title Bar -->
+    <div class="container-title">
+        <p class="title">QUEST DESIGNER</p>
+        <p class="quest-name">- {{$questName}}</p>
+        <button class="close-btn">×</button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <div class="toolbar-actions">
+            <button id="btn-new" class="c-button">New</button>
+            <button id="btn-save" class="c-button">Save</button>
+            <button id="btn-load" class="c-button">Load</button>
+            <button id="btn-export" class="c-button">Export</button>
+            <button id="btn-test" class="c-button">Test</button>
+        </div>
+        <div class="toolbar-view">
+            <button id="zoom-out" class="c-button" style="width: 30px;">−</button>
+            <p class="zoom-level">{{$zoom}}%</p>
+            <button id="zoom-in" class="c-button" style="width: 30px;">+</button>
+            
+            <label for="grid-toggle">Grid:</label>
+            <input id="grid-toggle" type="checkbox" checked="true"/>
+            
+            <label for="snap-toggle">Snap:</label>
+            <input id="snap-toggle" type="checkbox" checked="true"/>
+        </div>
+    </div>
+
+    <!-- Main Body -->
+    <div class="designer-body">
+        
+        <!-- Palette -->
+        <div class="node-palette">
+            <p class="palette-title">NODE PALETTE</p>
+            <div class="palette-nodes">
+                <div class="palette-node" data-type="start">Start</div>
+                <div class="palette-node" data-type="objective">Objective</div>
+                <div class="palette-node" data-type="branch">Branch</div>
+                <div class="palette-node" data-type="reward">Reward</div>
+                <div class="palette-node" data-type="end">End</div>
+                <div class="palette-node" data-type="event">Event</div>
+            </div>
+            <p style="margin-top: 20px; text-align: center; color: #6b5d4f;">Drag to add</p>
+        </div>
+
+        <!-- Canvas -->
+        <div class="canvas-container">
+            <div class="quest-canvas">
+                <!-- Data Driven Nodes -->
+                {{#each nodes}}
+                <div class="quest-node" data-type="{{$type}}" data-selected="{{$selected}}" style="anchor-left: {{$x}}; anchor-top: {{$y}};">
+                    <div class="quest-node-header">{{$type}}</div>
+                    <div class="quest-node-content">
+                        <p>{{$label}}</p>
+                        {{#if $subtitle}}<p style="font-size: 10px; color: #aaa;">{{$subtitle}}</p>{{/if}}
+                    </div>
+                </div>
+                {{/each}}
+                
+                <!-- Static Sample Nodes (if no data) -->
+                {{#if nodes.isEmpty}}
+                <div class="quest-node" data-type="start" style="anchor-left: 50; anchor-top: 50;">
+                    <div class="quest-node-header">START</div>
+                    <div class="quest-node-content">Quest Start</div>
+                </div>
+
+                <div class="quest-node" data-type="objective" style="anchor-left: 250; anchor-top: 50;">
+                    <div class="quest-node-header">Objective</div>
+                    <div class="quest-node-content">
+                        <p>Talk Strider</p>
+                        <p style="font-size: 10px; color: #aaa;">Target: Strider</p>
+                    </div>
+                </div>
+
+                <div class="quest-node" data-type="branch" data-selected="true" style="anchor-left: 250; anchor-top: 150;">
+                    <div class="quest-node-header">Branch</div>
+                    <div class="quest-node-content">
+                        <p>Choice</p>
+                    </div>
+                </div>
+
+                 <div class="quest-node" data-type="objective" style="anchor-left: 450; anchor-top: 50;">
+                    <div class="quest-node-header">Objective</div>
+                    <div class="quest-node-content">
+                        <p>Gather Items</p>
+                        <p style="font-size: 10px; color: #aaa;">5 Items</p>
+                    </div>
+                </div>
+                {{/if}}
+
+            </div>
+        </div>
+
+        <!-- Properties Panel -->
+        <div class="properties-panel">
+            <p class="panel-title">PROPERTIES</p>
+            
+            <div class="node-properties">
+                <!-- Example Property Form for 'Objective' -->
+                <p>Node: Objective</p>
+                <div style="height: 1px; background-color: #cd7f32; margin-bottom: 10px;"></div>
+                
+                <p>ID</p>
+                <input type="text" value="obj_001" style="width: 100%;"/>
+                
+                <p>Type</p>
+                <select style="width: 100%;">
+                    <option>Talk</option>
+                    <option>Kill</option>
+                    <option>Gather</option>
+                    <option>Reach</option>
+                </select>
+                
+                <p>Target NPC</p>
+                <select style="width: 100%;">
+                    <option>Strider</option>
+                    <option>Gandalf</option>
+                </select>
+                
+                <p>Count</p>
+                <input type="number" value="1" style="width: 100%;"/>
+
+                <p>On Complete</p>
+                <select style="width: 100%;">
+                    <option>Trigger: Next</option>
+                </select>
+
+                <button class="c-button" style="margin-top: 20px; background-color: #8b3a3a;">Delete Node</button>
+            </div>
+
+            <div class="validation-status">
+                <p style="color: #4a7c3f;">✓ No errors</p>
+                <p style="color: #c9a227;">⚠ 1 warning</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="designer-footer">
+        <p>Quest ID: {{$questId}}</p>
+        <p>Category: {{$category}}</p>
+        <p>Level: {{$levelRange}}</p>
+        <p>Status: {{$status}}</p>
+    </div>
+</div>

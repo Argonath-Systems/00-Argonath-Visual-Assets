@@ -1,0 +1,82 @@
+<!-- ==========================================================================
+     CHARACTER SELECTION SCREEN
+     
+     Page: character-selection.hyuiml
+     CSS: styles/base-theme.css (section 5.1)
+     Definition: pages/character/character-selection.definition.md
+     
+     Horizontal card layout with Play button on existing characters.
+     Create New button opens character creation wizard.
+     ========================================================================== -->
+
+<div class="page-overlay">
+    <div class="container character-selection-page" data-hyui-title="SELECT CHARACTER">
+        <div class="container-contents">
+            
+            <!-- Horizontal Character Cards -->
+            <div class="character-carousel">
+                
+                <!-- Existing Character 1 -->
+                <div class="character-card-h" id="char-card-001" data-id="001">
+                    <div class="card-avatar-h">
+                        <img class="avatar-image" src="icons/avatar_human.png" />
+                    </div>
+                    <div class="card-info-h">
+                        <p class="char-name">Arathorn</p>
+                        <p class="char-level">Level 42 Human</p>
+                        <p class="char-origin">Gondor</p>
+                        <p class="char-last-played">Last played: 2 hours ago</p>
+                    </div>
+                    <div class="card-actions-h">
+                        <button id="btn-play-001" class="c-button primary">Play</button>
+                        <button id="btn-delete-001" class="c-button danger small">Delete</button>
+                    </div>
+                </div>
+                
+                <!-- Existing Character 2 -->
+                <div class="character-card-h" id="char-card-002" data-id="002">
+                    <div class="card-avatar-h">
+                        <img class="avatar-image" src="icons/avatar_elf.png" />
+                    </div>
+                    <div class="card-info-h">
+                        <p class="char-name">Legolas</p>
+                        <p class="char-level">Level 38 Elf</p>
+                        <p class="char-origin">Rivendell</p>
+                        <p class="char-last-played">Last played: 3 days ago</p>
+                    </div>
+                    <div class="card-actions-h">
+                        <button id="btn-play-002" class="c-button primary">Play</button>
+                        <button id="btn-delete-002" class="c-button danger small">Delete</button>
+                    </div>
+                </div>
+                
+                <!-- Existing Character 3 -->
+                <div class="character-card-h" id="char-card-003" data-id="003">
+                    <div class="card-avatar-h">
+                        <img class="avatar-image" src="icons/avatar_dwarf.png" />
+                    </div>
+                    <div class="card-info-h">
+                        <p class="char-name">Gimli</p>
+                        <p class="char-level">Level 25 Dwarf</p>
+                        <p class="char-origin">Erebor</p>
+                        <p class="char-last-played">Last played: 1 week ago</p>
+                    </div>
+                    <div class="card-actions-h">
+                        <button id="btn-play-003" class="c-button primary">Play</button>
+                        <button id="btn-delete-003" class="c-button danger small">Delete</button>
+                    </div>
+                </div>
+                
+                <!-- Create New Character Card -->
+                <div class="character-card-h create-new" id="btn-create-new">
+                    <div class="create-content">
+                        <p class="create-icon">+</p>
+                        <p class="create-label">Create New Character</p>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+</div>

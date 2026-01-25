@@ -1,0 +1,12 @@
+{
+ "inventory": [
+    {"icon": "icons/sword_mithril.png"},
+    {"icon": "icons/potion_health.png"},
+    {"icon": "icons/bow_elven.png"},
+    {"icon": "icons/shield_rohan.png"},
+    {"icon": "icons/ring_gold.png"},
+    {"icon": "icons/boots_leather.png"},
+    {"icon": "icons/helmet_iron.png"},
+    {"icon": "icons/scroll_magic.png"}
+ ] 
+}

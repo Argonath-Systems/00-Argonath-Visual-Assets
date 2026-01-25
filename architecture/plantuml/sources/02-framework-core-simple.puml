@@ -1,0 +1,24 @@
+@startuml
+skinparam componentStyle rectangle
+skinparam backgroundColor #FEFEFE
+skinparam component {
+    BackgroundColor<<framework>> #85C1E2
+    BorderColor #3C7FC0
+}
+
+title Core Library - Component Architecture
+
+package "SF-02: Core Library" <<framework>> {
+    [Result Pattern] as RP
+    [Event Bus] as EB
+    [Validation] as VAL
+    [Utilities] as UTIL
+}
+
+note right of RP
+  Reusable utilities
+  Platform-agnostic
+  Foundation library
+end note
+
+@enduml

@@ -1,0 +1,30 @@
+C4Container
+    title Container Diagram - Quest Framework Architecture
+
+    Container_Boundary(framework, "Quest Framework") {
+        Component(QuestManager, "Quest Manager", "Java", "Orchestrates quest lifecycle (Start, Fail, Complete)")
+        Component(QuestRegistry, "Quest Registry", "Java/Memory", "Stores static Quest Definitions")
+        Component(PlayerState, "Player State Service", "Java", "Tracks per-player progress")
+        Component(EventDispatcher, "Event Dispatcher", "Java", "Publishes lifecycle events")
+    }
+
+    Container_Boundary(libs, "Dependencies") {
+        Component(ConditionLib, "Condition Framework", "SF-03", "Evaluates prerequisites logic")
+        Component(ObjectiveLib, "Objective Tracking", "SF-04", "Tracks specific tasks (Kill 10 rats)")
+        Component(StorageLib, "Storage Lib", "LIB-0XX", "Handles persistence (SQL/JSON)")
+        Component(Accessor, "Accessor API", "SF-01", "Abstracts Game Engine Access")
+    }
+    
+    Container_Ext(Consumer, "Mod Consumer", "UI Mod / Content Mod", "Queries state & renders UI")
+
+    Rel(QuestManager, QuestRegistry, "Retrieves Definition")
+    Rel(QuestManager, PlayerState, "Updates Progress")
+    Rel(QuestManager, ConditionLib, "Checks Prerequisites")
+    
+    Rel(QuestManager, ObjectiveLib, "Delegates Task Tracking")
+    Rel(ObjectiveLib, QuestManager, "Notifies Progress", "Observer Pattern")
+    
+    Rel(PlayerState, StorageLib, "Persists State", "JSON/Driver")
+    
+    Rel(Consumer, QuestManager, "Accepts Quests")
+    Rel(Consumer, EventDispatcher, "Subscribes to Updates")

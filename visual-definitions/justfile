@@ -1,0 +1,220 @@
+# HyUIML Visual Design Justfile
+# Commands for rendering and managing UI templates
+
+# Default recipe - show available commands
+default:
+    @just --list
+
+# Setup: Install all required dependencies
+setup:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    echo "🔧 Installing Python dependencies..."
+    pip install playwright
+    echo "📦 Installing Playwright browsers..."
+    playwright install chromium
+    echo "✅ Setup complete!"
+
+# Render out-of-date HyUIML pages and HUDs to PNG (parallel by default, skips up-to-date)
+render:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python render_hyuiml_to_png.py --parallel
+
+# Render all files, ignoring cache (force re-render)
+render-force:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python render_hyuiml_to_png.py --parallel --force
+
+# Dry-run: preview what would be rendered without actually rendering
+render-dry:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python render_hyuiml_to_png.py --dry-run --verbose
+
+# Render all HyUIML pages and HUDs to PNG (sequential fallback)
+render-seq:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python render_hyuiml_to_png.py --sequential
+
+# Render only pages and HUDs (skip components/widgets)
+render-pages:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python render_hyuiml_to_png.py --pages-only --parallel
+
+# Render a specific page by name (without extension)
+render-page name:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python render_hyuiml_to_png.py --target "{{name}}" --force
+
+# Render at 2x scale for high-DPI
+render-hd:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python render_hyuiml_to_png.py --scale 2 --parallel
+
+# Show cache status for all files
+status:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python render_hyuiml_to_png.py --dry-run --verbose
+
+# Clean all generated PNG files
+clean:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    echo "🧹 Cleaning generated PNG files..."
+    find pages -name "*.png" -type f -delete 2>/dev/null || true
+    find hud -name "*.png" -type f -delete 2>/dev/null || true
+    echo "✅ Clean complete!"
+
+# List all HyUIML files
+list:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    echo "📄 Pages:"
+    find pages -name "*.hyuiml" -type f | sort
+    echo ""
+    echo "🎮 HUD:"
+    find hud -name "*.hyuiml" -type f | sort
+
+# Watch for changes and re-render (requires watchexec)
+watch:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    echo "👀 Watching for HyUIML changes..."
+    watchexec -e hyuiml,css -- just render
+
+# =============================================================================
+# CSS Compilation
+# =============================================================================
+
+# Compile modular CSS files into bundled lotr-theme.bundle.css
+compile-css:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python compile_css.py --verbose
+
+# Watch CSS files and auto-rebuild on changes
+watch-css:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python compile_css.py --watch
+
+# Show CSS bundle info without writing
+css-info:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python compile_css.py --dry-run --verbose
+
+# Full build: compile CSS then render all pages
+build:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    echo "🔧 Step 1: Compiling CSS..."
+    python compile_css.py
+    echo ""
+    echo "🖼️  Step 2: Rendering pages..."
+    python render_hyuiml_to_png.py --parallel
+    echo ""
+    echo "✅ Build complete!"
+
+# =============================================================================
+# Template Compilation
+# =============================================================================
+
+# Compile templates using the main compiler script
+compile:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")/../../../"
+    python scripts/compile_hyuiml.py
+
+# Compile with dry-run to preview output
+compile-dry:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")/../../../"
+    python scripts/compile_hyuiml.py --dry-run
+
+# Validate HyUIML and CSS files against HyUI spec
+validate:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python validate_hyui.py
+
+# =============================================================================
+# AI Agent Workflow
+# =============================================================================
+
+# AI check: validate + render + critique prompts (for AI vision analysis)
+ai-check target:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python ai_render_loop.py check "{{target}}" --base64 --critique
+
+# AI validate only (no render, fast)
+ai-validate target:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python ai_render_loop.py validate "{{target}}"
+
+# AI render and get base64 for vision analysis
+ai-render target:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python ai_render_loop.py render "{{target}}" --base64
+
+# Compare against golden reference
+ai-compare target:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python ai_render_loop.py compare "{{target}}" --golden --base64
+
+# Approve current render as golden reference
+approve target:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    mkdir -p golden
+    # Find the PNG for this target
+    png_file=$(find . -name "{{target}}.png" -type f | head -1)
+    if [ -n "$png_file" ]; then
+        cp "$png_file" "golden/{{target}}.golden.png"
+        echo "✅ Golden reference saved: golden/{{target}}.golden.png"
+    else
+        echo "❌ No PNG found for {{target}}. Run 'just render-page {{target}}' first."
+        exit 1
+    fi
+
+# Batch check all pages (for CI/validation)
+ai-batch:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "$(dirname "{{justfile()}}")"
+    python ai_render_loop.py batch pages/
+    python ai_render_loop.py batch hud/

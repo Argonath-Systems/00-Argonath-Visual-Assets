@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Quest Designer Module
+   Styles for the visual node-based quest editor
+   ========================================================================== */
+
+/* Page Container */
+.quest-designer-page {
+    width: 100%;
+    height: 100%;
+    background-color: var(--lotr-ink);
+    border: 2px solid var(--lotr-gold);
+    color: var(--lotr-parchment);
+}
+
+.quest-designer-page .container-title {
+    height: 40px;
+    background-color: var(--lotr-ink-light);
+    border-bottom: 2px solid var(--lotr-gold-dark);
+    layout-mode: flow-horizontal;
+    vertical-align: middle;
+    padding: 0 10px;
+}
+
+.quest-designer-page .title {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--lotr-gold);
+}
+
+.quest-designer-page .quest-name {
+    font-size: 18px;
+    color: var(--lotr-parchment);
+    margin-left: 10px;
+}
+
+.quest-designer-page .close-btn {
+    width: 24px;
+    height: 24px;
+    background-color: var(--color-danger);
+    color: white;
+    margin-left: auto;
+}
+
+/* Toolbar */
+.toolbar {
+    height: 40px;
+    background-color: #201a15;
+    border-bottom: 1px solid var(--lotr-bronze);
+    layout-mode: flow-horizontal;
+    vertical-align: middle;
+    padding: 5px 10px;
+}
+
+.toolbar-actions {
+    layout-mode: flow-horizontal;
+    gap: 5px;
+}
+
+.toolbar-view {
+    layout-mode: flow-horizontal;
+    margin-left: auto;
+    gap: 10px;
+    vertical-align: middle;
+}
+
+.zoom-level {
+    color: var(--lotr-parchment);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+/* Main Body */
+.designer-body {
+    layout-mode: flow-horizontal;
+    height: calc(100% - 110px); /* Minus header, toolbar, footer */
+}
+
+/* Palette (Left) */
+.node-palette {
+    width: 200px;
+    height: 100%;
+    background-color: var(--lotr-ink-light);
+    border-right: 2px solid var(--lotr-bronze);
+    padding: 10px;
+}
+
+.palette-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--lotr-gold-light);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.palette-nodes {
+    layout-mode: flow-vertical;
+    gap: 8px;
+}
+
+.palette-node {
+    height: 30px;
+    background-color: var(--lotr-ink);
+    border: 1px solid var(--lotr-parchment-dark);
+    border-radius: 4px;
+    padding: 5px;
+    color: var(--lotr-parchment);
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Canvas (Center) */
+.canvas-container {
+    width: 100%; /* Fills remaining space */
+    height: 100%;
+    background-color: #15100d;
+    overflow: scroll; /* Allow scrolling if canvas is large */
+}
+
+/* This simulates the grid background */
+.quest-canvas {
+    width: 2000px;
+    height: 2000px;
+    /* Grid pattern would usually be an image or repeating gradient, simplifed here */
+    background-color: #15100d; 
+}
+
+/* Properties Panel (Right) */
+.properties-panel {
+    width: 250px;
+    height: 100%;
+    background-color: var(--lotr-ink-light);
+    border-left: 2px solid var(--lotr-bronze);
+    padding: 10px;
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--lotr-gold-light);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.node-properties {
+    layout-mode: flow-vertical;
+    gap: 10px;
+}
+
+.validation-status {
+    margin-top: 20px;
+    border-top: 1px solid var(--lotr-bronze);
+    padding-top: 10px;
+}
+
+/* Footer */
+.designer-footer {
+    height: 30px;
+    background-color: #201a15;
+    border-top: 2px solid var(--lotr-gold-dark);
+    layout-mode: flow-horizontal;
+    vertical-align: middle;
+    padding: 0 10px;
+    gap: 20px;
+}
+
+.designer-footer p {
+    font-size: 12px;
+    color: var(--lotr-parchment-dark);
+}
+
+/* Nodes on Canvas */
+.quest-node {
+    width: 150px;
+    background-color: var(--lotr-ink);
+    border: 2px solid var(--lotr-parchment);
+    border-radius: 6px;
+    layout-mode: flow-vertical;
+}
+
+.quest-node-header {
+    height: 24px;
+    background-color: var(--lotr-ink-light);
+    border-bottom: 1px solid var(--lotr-parchment);
+    padding: 2px 5px;
+    color: var(--lotr-gold);
+    font-weight: bold;
+    text-align: center;
+}
+
+.quest-node-content {
+    padding: 8px;
+    color: var(--lotr-parchment);
+    font-size: 12px;
+}
+
+.quest-node[data-selected="true"] {
+    border-color: var(--lotr-gold-light);
+    box-shadow: 0 0 5px var(--lotr-gold);
+}
+
+.quest-node[data-type="start"] { border-color: var(--color-success); }
+.quest-node[data-type="end"] { border-color: var(--color-danger); }
+.quest-node[data-type="objective"] { border-color: var(--color-info); }
+.quest-node[data-type="reward"] { border-color: var(--lotr-gold); }

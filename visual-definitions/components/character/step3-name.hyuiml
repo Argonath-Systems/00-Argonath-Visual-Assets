@@ -1,0 +1,205 @@
+<!-- 
+    Step 3: Class Selection & Naming 
+    Features: Horizontal Class Selector, Character Visualization, Summary, Name Input
+-->
+<style>
+    /* Layout Overrides for this step */
+    .step3-container {
+        layout-mode: Top;
+        width: 100%;
+        height: 100%;
+        padding: 0 16;
+        gap: 16;
+    }
+
+    /* Class Selector Section */
+    .class-selection-header {
+        horizontal-align: Center;
+        margin-bottom: 8;
+    }
+
+    .class-selector {
+        layout-mode: Left;
+        horizontal-align: Center;
+        gap: 16;
+        height: 220; /* Accommodate cards */
+        width: 100%;
+        margin-bottom: 16;
+        overflow: hidden; /* For scrolling if needed, handled by engine */
+    }
+
+    /* Reusing .character-card from _character.css but modifying for class context if needed */
+    .class-card {
+        width: 160;
+        height: 200;
+        background-color: #2a2a3e;
+        border: 2px solid #4a4a5a;
+        padding: 8;
+        layout-mode: Top;
+        horizontal-align: Center;
+        vertical-align: Center;
+    }
+    
+    .class-card:hover {
+        background-color: #3a3a5e;
+        border-color: #d4a017;
+        cursor: pointer;
+    }
+    
+    .class-card.selected {
+        background-color: #3a3a5e;
+        border-color: #d4a017;
+        box-shadow: 0 0 10 #d4a017(0.5); /* If supported */
+    }
+
+    .class-icon {
+        width: 80;
+        height: 80;
+        margin-bottom: 8;
+    }
+
+    .class-label {
+        color: #fff;
+        font-size: 16;
+        font-weight: bold;
+    }
+
+    /* Lower Section: Split View */
+    .character-finalization {
+        layout-mode: Left;
+        width: 100%;
+        flex-weight: 1; /* Fill remaining vertical space */
+        gap: 24;
+    }
+
+    /* Left: Visualization */
+    .viz-panel {
+        width: 38%; /* Reduced to account for gap */
+        height: 100%;
+        background-color: #000000(0.3);
+        border: 1px solid #4a4a5a;
+        horizontal-align: Center;
+        vertical-align: Center;
+    }
+    
+    .char-preview-img {
+        height: 90%;
+        width: 90%; /* Maintain aspect ratio handled by engine usually */
+    }
+
+    /* Right: Details & Name */
+    .details-panel {
+        width: 58%; /* Reduced to account for gap */
+        height: 100%;
+        layout-mode: Top;
+        gap: 16;
+        padding: 8;
+    }
+
+    .summary-section {
+        layout-mode: Top;
+        gap: 8;
+        background-color: #2a2a3e(0.5);
+        padding: 12;
+        width: 100%;
+    }
+
+    .summary-row {
+        layout-mode: Left;
+        gap: 8;
+        vertical-align: Center;
+    }
+    
+    .equip-preview {
+        layout-mode: Left;
+        gap: 4;
+        margin-top: 4;
+    }
+
+    .name-section {
+        layout-mode: Top;
+        gap: 8;
+        margin-top: 16;
+    }
+
+</style>
+
+<div class="step3-container">
+    
+    <!-- Header -->
+    <div class="class-selection-header">
+        <p style="font-size: 20; color: #d4a017; font-weight: bold;">CHOOSE YOUR PATH</p>
+    </div>
+
+    <!-- Class Selector (Horizontal) -->
+    <div class="class-selector">
+        <!-- Warrior -->
+        <div class="class-card selected" id="class-warrior">
+            <img class="class-icon" src="textures/gui/icons/classes/warrior.png" />
+            <p class="class-label">Warrior</p>
+            <p style="font-size: 10; color: #aaa;">Melee Specialist</p>
+        </div>
+        
+        <!-- Ranger -->
+        <div class="class-card" id="class-ranger">
+            <img class="class-icon" src="textures/gui/icons/classes/ranger.png" />
+            <p class="class-label">Ranger</p>
+            <p style="font-size: 10; color: #aaa;">Ranged Damage</p>
+        </div>
+        
+        <!-- Mage -->
+        <div class="class-card" id="class-mage">
+            <img class="class-icon" src="textures/gui/icons/classes/mage.png" />
+            <p class="class-label">Mage</p>
+            <p style="font-size: 10; color: #aaa;">Arcane Caster</p>
+        </div>
+        
+        <!-- Rogue -->
+        <div class="class-card" id="class-rogue">
+            <img class="class-icon" src="textures/gui/icons/classes/rogue.png" />
+            <p class="class-label">Rogue</p>
+            <p style="font-size: 10; color: #aaa;">Stealth & Speed</p>
+        </div>
+    </div>
+
+    <!-- Details & Finalization (Split View) -->
+    <div class="character-finalization">
+        
+        <!-- Visualization -->
+        <div class="viz-panel">
+            <!-- Placeholder for 3D render or generated image -->
+            <img class="char-preview-img" src="textures/gui/previews/warrior_t1.png" />
+            <p style="font-size: 12; color: #888; margin-top: -20; horizontal-align: Center;">Class Preview</p>
+        </div>
+
+        <!-- Summary & Name -->
+        <div class="details-panel">
+            
+            <div class="summary-section">
+                <p style="font-size: 16; color: #fff; font-weight: bold;">WARRIOR</p>
+                <p style="font-size: 12; color: #ccc;">
+                    A stalwart defender and master of arms. Warriors start with heavy armor and knowledge of all martial weapons.
+                </p>
+                
+                <div style="height: 8;"></div>
+                <p style="font-size: 12; color: #d4a017;">Starting Equipment:</p>
+                <div class="equip-preview">
+                    <span class="item-slot" style="width: 32; height: 32;" data-item="iron_sword"></span>
+                    <span class="item-slot" style="width: 32; height: 32;" data-item="wooden_shield"></span>
+                    <span class="item-slot" style="width: 32; height: 32;" data-item="iron_helmet"></span>
+                </div>
+            </div>
+
+            <div class="name-section">
+                <p style="font-size: 16; color: #d4a017;">NAME YOUR HERO</p>
+                <div style="layout-mode: Left; gap: 8; width: 100%;">
+                    <input type="text" class="c-input" style="flex-weight: 1; height: 40; font-size: 16;" placeholder="Enter Name..." />
+                    <button class="c-button secondary" style="width: 40; height: 40; font-size: 18;">🎲</button>
+                </div>
+                <p style="font-size: 12; color: #4a8b4a;">✓ Name available</p>
+            </div>
+            
+        </div>
+    </div>
+
+</div>

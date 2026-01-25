@@ -1,0 +1,765 @@
+/* ==========================================================================
+   CHARACTER SELECTION & CREATION STYLES
+   Module: _character.css
+   
+   Classes for character selection screen, character cards, and creation wizard.
+   ========================================================================== */
+
+/* ==========================================================================
+   CHARACTER SELECTION PAGE
+   ========================================================================== */
+
+.character-selection-page {
+    anchor-width: 800;
+    anchor-height: 550;
+}
+
+/* Character Carousel Container (Horizontal) */
+.carousel-wrapper {
+    layout-mode: Left;
+    width: 100%;
+    vertical-align: Center;
+    gap: 8;
+    height: 140px; /* Constrain height */
+}
+
+.nav-arrow {
+    anchor-width: 24;
+    anchor-height: 110; /* Match race option height */
+    background-color: #2a2a3e;
+    color: #d4a017;
+    font-size: 18;
+    font-weight: bold;
+    horizontal-align: Center;
+    vertical-align: Center;
+    border: 1px solid #4a4a5a;
+    flex-weight: 0; /* Prevent growing */
+}
+
+.nav-arrow:hover {
+    background-color: #3a3a5e;
+    cursor: pointer;
+}
+
+.character-carousel {
+    layout-mode: Left;
+    gap: 16;
+    padding: 0 4; /* Reduced padding */
+    horizontal-align: Center;
+    flex-weight: 1; /* Take remaining space */
+    overflow: hidden; /* Hide overflow */
+    /* overflow-x handled by engine for LayoutMode.Left if strictly constrained, 
+       but here we rely on parent container or flex wrapping if not */
+}
+
+/* Individual Character Card */
+.character-card {
+    anchor-width: 150;
+    anchor-height: 200;
+    background-color: #2a2a3e;
+    padding: 8;
+    layout-mode: Top;
+    gap: 4;
+}
+
+.character-card:hover {
+    background-color: #3a3a5e;
+}
+
+.character-card.selected {
+    background-color: #3a3a5e;
+}
+
+/* ==========================================================================
+   HORIZONTAL CHARACTER CARD (CAROUSEL LAYOUT)
+   ========================================================================== */
+
+.character-card-h {
+    anchor-width: 320;
+    anchor-height: 110;
+    background-color: #2a2a3e;
+    layout-mode: Left;
+    gap: 12;
+    padding: 12;
+    vertical-align: Center;
+    border: 1px solid #4a4a5a;
+}
+
+.character-card-h:hover {
+    background-color: #3a3a5e;
+    border-color: #6a6a7a;
+}
+
+.card-avatar-h {
+    anchor-width: 80;
+    anchor-height: 80;
+    background-color: #1a1a2e;
+    horizontal-align: Center;
+    vertical-align: Center;
+    border: 1px solid #1a1a2e;
+}
+
+.card-info-h {
+    layout-mode: Top;
+    gap: 2;
+    flex-weight: 1; /* Expand to fill space */
+    vertical-align: Center;
+}
+
+.card-actions-h {
+    layout-mode: Top;
+    gap: 8;
+    vertical-align: Center;
+    anchor-width: 90;
+}
+
+/* Create New Card (Horizontal) */
+.character-card-h.create-new {
+    layout-mode: Left; /* Icon + Text */
+    gap: 16;
+    horizontal-align: Center;
+    padding: 0 24;
+}
+
+.create-content {
+    layout-mode: Left;
+    gap: 12;
+    vertical-align: Center;
+    horizontal-align: Center;
+}
+
+/* Avatar section of character card */
+.card-avatar {
+    anchor-width: 134;
+    anchor-height: 100;
+    background-color: #1a1a2e;
+    horizontal-align: Center;
+    vertical-align: Center;
+}
+
+.avatar-image {
+    anchor-width: 80;
+    anchor-height: 80;
+}
+
+/* Character info section */
+.card-info {
+    layout-mode: Top;
+    gap: 2;
+    padding: 4;
+    horizontal-align: Center;
+}
+
+.char-name {
+    color: #ffffff;
+    font-size: 14;
+    font-weight: bold;
+    horizontal-align: Center;
+}
+
+.char-level {
+    color: #aaaaaa;
+    font-size: 11;
+    horizontal-align: Center;
+}
+
+.char-origin {
+    color: #d4a017;
+    font-size: 10;
+    horizontal-align: Center;
+}
+
+/* Selection indicator */
+.card-selector {
+    horizontal-align: Center;
+    padding: 4;
+}
+
+/* Create New Card - special styling */
+.character-card.create-new {
+    background-color: #1e1e2e;
+    horizontal-align: Center;
+    vertical-align: Center;
+    layout-mode: Top;
+    gap: 8;
+}
+
+.character-card.create-new:hover {
+    background-color: #2a2a4e;
+}
+
+.create-icon {
+    color: #666666;
+    font-size: 48;
+    horizontal-align: Center;
+}
+
+.create-label {
+    color: #888888;
+    font-size: 12;
+    horizontal-align: Center;
+}
+
+/* ==========================================================================
+   SELECTION FOOTER
+   ========================================================================== */
+
+.selection-footer {
+    layout-mode: Left;
+    padding: 12 16;
+    gap: 16;
+    background-color: #1e1e2e;
+    anchor-height: 70;
+}
+
+.footer-info {
+    layout-mode: Top;
+    gap: 4;
+    flex-weight: 1;
+}
+
+.selected-name {
+    color: #ffffff;
+    font-size: 14;
+    font-weight: bold;
+}
+
+.last-played {
+    color: #888888;
+    font-size: 12;
+}
+
+.footer-actions {
+    layout-mode: Left;
+    gap: 12;
+    vertical-align: Center;
+}
+
+/* ==========================================================================
+   BUTTON VARIANTS
+   ========================================================================== */
+
+.c-button {
+    padding: 8 16;
+    font-size: 13;
+    horizontal-align: Center;
+    vertical-align: Center;
+}
+
+.c-button.primary {
+    background-color: #d4a017;
+    color: #1a1a26;
+    font-weight: bold;
+}
+
+.c-button.primary:hover {
+    background-color: #e8c44a;
+}
+
+.c-button.secondary {
+    background-color: #4a4a5a;
+    color: #ffffff;
+}
+
+.c-button.secondary:hover {
+    background-color: #5a5a6a;
+}
+
+.c-button.danger {
+    background-color: #8b3a3a;
+    color: #ffffff;
+}
+
+.c-button.danger:hover {
+    background-color: #a54a4a;
+}
+
+/* Chip Button (for suggestions) */
+.chip-button {
+    padding: 4 12;
+    font-size: 12;
+    background-color: #2a2a3e;
+    color: #aaaaaa;
+    border-radius: 12px; /* Rounded pill shape */
+    margin: 2;
+}
+
+.chip-button:hover {
+    background-color: #3a3a5e;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   EMPTY STATE
+   ========================================================================== */
+
+.empty-state {
+    horizontal-align: Center;
+    vertical-align: Center;
+    padding: 32;
+    layout-mode: Top;
+    gap: 16;
+}
+
+.empty-state-text {
+    color: #666666;
+    font-size: 16;
+    horizontal-align: Center;
+}
+
+/* ==========================================================================
+   CHARACTER CREATION PAGE
+   ========================================================================== */
+
+.character-creation-page {
+    anchor-width: 900;
+    anchor-height: 600;
+}
+
+/* --------------------------------------------------------------------------
+   STEP INDICATOR
+   -------------------------------------------------------------------------- */
+
+.step-indicator {
+    layout-mode: Left;
+    horizontal-align: Center;
+    vertical-align: Center;
+    gap: 0;
+    padding: 8 32; /* Reduced vertical padding */
+    margin-bottom: 8; /* Reduced margin */
+    width: 100%;
+}
+
+.step {
+    layout-mode: Left; /* Horizontal numbering */
+    horizontal-align: Center;
+    vertical-align: Center;
+    gap: 8;
+    padding: 4 16;
+}
+
+.step .step-number {
+    anchor-width: 28; /* Slightly smaller */
+    anchor-height: 28;
+    background-color: #4a4a5a;
+    color: #888888;
+    font-size: 14;
+    font-weight: bold;
+    horizontal-align: Center;
+    vertical-align: Center;
+}
+
+.step.active .step-number {
+    background-color: #d4a017;
+    color: #1a1a26;
+}
+
+.step.completed .step-number {
+    background-color: #4a8b4a;
+    color: #ffffff;
+}
+
+.step .step-label {
+    color: #888888;
+    font-size: 11;
+    horizontal-align: Center;
+}
+
+.step.active .step-label {
+    color: #d4a017;
+    font-weight: bold;
+}
+
+.step.completed .step-label {
+    color: #4a8b4a;
+}
+
+.step-connector {
+    anchor-width: 60;
+    anchor-height: 2;
+    background-color: #4a4a5a;
+    vertical-align: Center;
+    margin: 16 0;
+}
+
+.step-connector.completed {
+    background-color: #4a8b4a;
+}
+
+/* --------------------------------------------------------------------------
+   SPLIT PANEL LAYOUT
+   -------------------------------------------------------------------------- */
+
+.layout-split-panel {
+    layout-mode: Left;
+    gap: 24;
+    flex-weight: 1;
+    padding: 0 16;
+    height: 100%; /* Ensure full height for layout propagation */
+}
+
+.selection-panel {
+    flex-weight: 1;
+    layout-mode: Top;
+    gap: 12;
+    padding: 16;
+    background-color: #1e1e2e;
+    overflow-y: auto; /* Allow scrolling for tall content */
+    height: 100%;
+}
+
+.preview-panel {
+    anchor-width: 300;
+    layout-mode: Top;
+    gap: 12;
+    padding: 16;
+    background-color: #1e1e2e;
+}
+
+.panel-title {
+    color: #d4a017;
+    font-size: 16;
+    font-weight: bold;
+    margin-bottom: 12;
+}
+
+/* --------------------------------------------------------------------------
+   RACE SELECTION GRID
+   -------------------------------------------------------------------------- */
+
+.race-grid {
+    layout-mode: Left;
+    gap: 12;
+    padding: 8;
+    horizontal-align: Center;
+}
+
+.race-option {
+    anchor-width: 100;
+    anchor-height: 110;
+    layout-mode: Top;
+    horizontal-align: Center;
+    gap: 8;
+    padding: 12;
+    background-color: #2a2a3e;
+}
+
+.race-option:hover {
+    background-color: #3a3a5e;
+}
+
+.race-option.selected {
+    background-color: #3a3a5e;
+}
+
+.race-icon-wrapper {
+    anchor-width: 60;
+    anchor-height: 60;
+    horizontal-align: Center;
+    vertical-align: Center;
+    background-color: #1a1a2e;
+}
+
+.race-icon {
+    anchor-width: 48;
+    anchor-height: 48;
+}
+
+.race-name {
+    color: #ffffff;
+    font-size: 12;
+    font-weight: bold;
+    horizontal-align: Center;
+}
+
+/* --------------------------------------------------------------------------
+   ORIGIN SELECTION GRID
+   -------------------------------------------------------------------------- */
+
+.origin-grid {
+    layout-mode: Left;
+    gap: 12;
+    padding: 8;
+}
+
+.origin-option {
+    anchor-width: 140;
+    anchor-height: 120;
+    layout-mode: Top;
+    horizontal-align: Center;
+    gap: 6;
+    padding: 12;
+    background-color: #2a2a3e;
+}
+
+.origin-option:hover {
+    background-color: #3a3a5e;
+}
+
+.origin-option.selected {
+    background-color: #3a3a5e;
+}
+
+.origin-icon-wrapper {
+    anchor-width: 50;
+    anchor-height: 50;
+    horizontal-align: Center;
+    background-color: #1a1a2e;
+}
+
+.origin-icon {
+    anchor-width: 40;
+    anchor-height: 40;
+}
+
+.origin-name {
+    color: #ffffff;
+    font-size: 12;
+    font-weight: bold;
+    horizontal-align: Center;
+}
+
+.origin-subtitle {
+    color: #aaaaaa;
+    font-size: 10;
+    horizontal-align: Center;
+}
+
+/* --------------------------------------------------------------------------
+   PREVIEW PANEL
+   -------------------------------------------------------------------------- */
+
+.preview-model {
+    anchor-height: 180;
+    background-color: #1a1a2e;
+    horizontal-align: Center;
+    vertical-align: Center;
+}
+
+.preview-model.large {
+    anchor-height: 280;
+}
+
+.avatar-preview {
+    anchor-width: 150;
+    anchor-height: 150;
+}
+
+.preview-info {
+    layout-mode: Top;
+    gap: 8;
+    padding: 8;
+}
+
+.preview-title {
+    color: #ffffff;
+    font-size: 18;
+    font-weight: bold;
+}
+
+.preview-description {
+    color: #aaaaaa;
+    font-size: 12;
+}
+
+.bonus-list {
+    layout-mode: Top;
+    gap: 4;
+    padding: 8;
+    background-color: #2a2a3e;
+    margin-top: 8;
+}
+
+.bonus-header {
+    color: #d4a017;
+    font-size: 12;
+    font-weight: bold;
+    margin-bottom: 4;
+}
+
+.bonus-item {
+    color: #88cc88;
+    font-size: 11;
+}
+
+.preview-controls {
+    layout-mode: Left;
+    gap: 8;
+    horizontal-align: Center;
+    padding: 8;
+}
+
+/* --------------------------------------------------------------------------
+   APPEARANCE OPTIONS
+   -------------------------------------------------------------------------- */
+
+.appearance-options {
+    layout-mode: Top;
+    gap: 16;
+}
+
+.option-group {
+    layout-mode: Top;
+    gap: 6;
+}
+
+.option-label {
+    color: #aaaaaa;
+    font-size: 12;
+}
+
+.color-picker {
+    layout-mode: Left;
+    gap: 6;
+}
+
+.color-swatch {
+    anchor-width: 28;
+    anchor-height: 28;
+}
+
+.color-swatch:hover {
+    ui-scale: 1.1;
+}
+
+.color-swatch.selected {
+    ui-scale: 1.15;
+}
+
+.style-selector {
+    layout-mode: Left;
+    gap: 12;
+    vertical-align: Center;
+}
+
+.style-name {
+    color: #ffffff;
+    font-size: 13;
+    anchor-width: 100;
+    horizontal-align: Center;
+}
+
+.c-button.icon-only {
+    anchor-width: 32;
+    anchor-height: 32;
+    padding: 0;
+    font-size: 14;
+}
+
+.c-slider {
+    anchor-width: 200;
+    anchor-height: 24;
+}
+
+/* --------------------------------------------------------------------------
+   NAME ENTRY
+   -------------------------------------------------------------------------- */
+
+.layout-centered {
+    horizontal-align: Center;
+    vertical-align: Center;
+    flex-weight: 1;
+}
+
+.name-entry-panel {
+    anchor-width: 500;
+    layout-mode: Top;
+    gap: 16;
+    padding: 24;
+    background-color: #1e1e2e;
+    horizontal-align: Center;
+}
+
+.name-input-group {
+    layout-mode: Left;
+    gap: 12;
+}
+
+.c-input.large {
+    anchor-width: 280;
+    anchor-height: 40;
+    font-size: 16;
+    padding: 8 12;
+}
+
+.validation-error {
+    color: #cc6666;
+    font-size: 12;
+}
+
+.validation-success {
+    color: #66cc66;
+    font-size: 12;
+}
+
+.name-suggestions {
+    layout-mode: Top;
+    gap: 8;
+    margin-top: 16;
+}
+
+.suggestions-label {
+    color: #aaaaaa;
+    font-size: 12;
+}
+
+.suggestion-list {
+    layout-mode: Left;
+    gap: 8;
+}
+
+.suggestion-btn {
+    padding: 6 12;
+    background-color: #2a2a3e;
+    color: #ffffff;
+    font-size: 12;
+}
+
+.suggestion-btn:hover {
+    background-color: #3a3a5e;
+}
+
+.character-summary {
+    layout-mode: Top;
+    gap: 8;
+    padding: 16;
+    background-color: #2a2a3e;
+    margin-top: 16;
+}
+
+.summary-title {
+    color: #d4a017;
+    font-size: 14;
+    font-weight: bold;
+    margin-bottom: 8;
+}
+
+.summary-line {
+    color: #cccccc;
+    font-size: 12;
+}
+
+/* --------------------------------------------------------------------------
+   STEP NAVIGATION FOOTER
+   -------------------------------------------------------------------------- */
+
+.step-navigation {
+    layout-mode: Left;
+    padding: 16;
+    gap: 16;
+    background-color: #1e1e2e;
+    margin-top: 16;
+}
+
+.step-navigation .c-button {
+    anchor-width: 140;
+}
+
+.step-navigation .c-button:first-child {
+    margin-right: auto;
+}
+
+.step-navigation .c-button:last-child {
+    margin-left: auto;
+}

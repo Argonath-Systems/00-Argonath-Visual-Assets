@@ -1,0 +1,261 @@
+/* ==========================================================================
+   HUD Module
+   Styles for HUD widgets, trackers, and overlays
+   ========================================================================== */
+
+/* --- Secondary Toolbar --- */
+
+.hud-secondary-toolbar {
+    /* Positioned relative to the HUD layer, typically bottom center above primary bar */
+    layout-mode: vertical; /* HyUI */
+    display: flex; /* Web Preview */
+    flex-direction: column; /* Web Preview */
+    align-items: center; /* Web Preview */
+    horizontal-align: center;
+    vertical-align: bottom;
+    padding-bottom: 80px; /* Offset for primary action bar */
+    width: 520px;
+    background-color: transparent;
+}
+
+.secondary-toolbar-wrapper {
+    background-color: var(--color-bg-panel-dark); /* #0a0a0e(0.8) */
+    border: 1px solid var(--color-border-gold);
+    padding: 6px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    display: flex; /* Web Preview */
+    flex-direction: row; /* Web Preview */
+    justify-content: center; /* Web Preview */
+}
+
+.toolbar-slots {
+    layout-mode: horizontal;
+    display: flex; /* Web Preview */
+    flex-direction: row; /* Web Preview */
+    horizontal-align: center;
+    gap: 4px;
+}
+
+/* Action Slots (Reusing common slot logic if possible, but defining specific here for safety) */
+.action-slot {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--color-border-dim);
+    position: relative; /* For absolute children */
+}
+
+/* Slot Hover State */
+.action-slot:hover {
+    border-color: var(--color-border-hover);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.action-slot .ability-icon,
+.action-slot .item-icon {
+    width: 44px;
+    height: 44px;
+    margin: 2px;
+}
+
+/* Local Cooldown Overlay */
+.slot-cooldown-overlay {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(0, 0, 0, 0.7);
+    visibility: hidden; /* Toggled via logic/classes */
+}
+/* If cooldown > 0, we might swap visibility or usage progress bar */
+
+.slot-cooldown-text {
+    horizontal-align: center;
+    vertical-align: middle;
+    color: #ffcccc;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.slot-keybind {
+    color: var(--color-text-dim);
+    font-size: 10px;
+    /* absolute positioning simulation in HyUI typically relies on specific layout containers or dedicated overlays. 
+       For basic stack, we might just put it in a corner container. 
+       Assuming relative/absolute isn't fully CSS standard in HyUI, we use specific alignment layout */
+    vertical-align: top;
+    horizontal-align: left;
+    margin-top: 2px;
+    margin-left: 2px;
+}
+
+.slot-stack-count {
+    color: white;
+    font-size: 12px;
+    vertical-align: bottom;
+    horizontal-align: right;
+    margin-bottom: 2px;
+    margin-right: 2px;
+    font-weight: bold;
+}
+
+/* Controls */
+.toolbar-controls {
+    layout-mode: horizontal;
+    display: flex; /* Web Preview */
+    flex-direction: row; /* Web Preview */
+    align-items: center; /* Web Preview */
+    justify-content: center;
+    horizontal-align: center;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+.page-selector {
+    layout-mode: horizontal;
+    display: flex; /* Web Preview */
+    flex-direction: row; /* Web Preview */
+    gap: 2px;
+}
+
+.page-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    padding: 0;
+    /* Inherits c-button styles but overrides size */
+}
+
+.page-btn.active {
+    border-color: var(--color-text-highlight);
+    color: var(--color-text-highlight);
+}
+
+.control-btn {
+    height: 24px;
+    font-size: 12px;
+}
+
+/* --- Quest Tracker --- */
+.hud-quest-tracker {
+    layout-mode: vertical;
+    padding: 10px;
+    background-color: #000000(0.6);
+    margin-bottom: 4px;
+    anchor-top: 80px;
+    anchor-right: 20px;
+    anchor-width: 300px;
+    visibility: visible;
+}
+
+.tracker-header {
+    layout-mode: horizontal;
+    width: 100%;
+    margin-bottom: 5px;
+    vertical-align: middle;
+}
+
+.tracker-title {
+    font-size: 16px;
+    color: #ffc233; /* Hardcoded gold if var fails */
+    font-weight: bold;
+    flex-weight: 1;
+    text-shadow: 1px 1px #000000;
+}
+
+.btn-collapse, .btn-settings {
+    width: 20px;
+    height: 20px;
+    margin-left: 5px;
+    padding: 0;
+    font-size: 14px;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #cccccc !important;
+}
+
+/* Quest Entry */
+.quest-entry {
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+}
+
+.quest-header {
+    layout-mode: horizontal;
+    width: 100%;
+    margin-bottom: 3px;
+    vertical-align: middle;
+}
+
+.quest-name {
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: bold;
+    flex-weight: 1;
+    text-shadow: 1px 1px #000000;
+}
+
+.btn-waypoint, .btn-untrack {
+    width: 16px;
+    height: 16px;
+    margin-left: 4px;
+    padding: 0;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #aaaaaa !important;
+}
+
+/* Objectives */
+.quest-objectives {
+    layout-mode: vertical;
+    margin-left: 5px;
+}
+
+.objective {
+    layout-mode: horizontal;
+    margin-bottom: 2px;
+    vertical-align: middle;
+}
+
+.objective-marker {
+    font-size: 12px;
+    color: var(--color-accent);
+    margin-right: 5px;
+}
+
+.objective-text {
+    font-size: 12px;
+    color: #dddddd;
+    flex-weight: 1;
+}
+
+.objective-progress {
+    width: 100%;
+    height: 4px;
+    margin-top: 2px;
+}
+
+/* Footer */
+.tracker-footer {
+    layout-mode: horizontal;
+    width: 100%;
+    padding-top: 5px;
+    border-top: 1px solid #ffffff(0.2);
+    vertical-align: middle;
+}
+
+.tracked-count {
+    font-size: 12px;
+    color: #aaaaaa;
+    flex-weight: 1;
+}
+
+.btn-add-quest {
+    font-size: 12px;
+    padding: 2px 6px;
+    background-color: #333333;
+    border: 1px solid #555555;
+    color: #ffffff;
+}

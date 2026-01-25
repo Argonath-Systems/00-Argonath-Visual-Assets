@@ -1,0 +1,36 @@
+<div class="hud-quest-tracker" data-hyui-layer="overlay">
+    <div class="tracker-header">
+        <p class="tracker-title">📜 QUEST TRACKER</p>
+        <button class="btn-collapse" id="toggle-tracker">−</button>
+        <button class="btn-settings" id="tracker-settings">⚙</button>
+    </div>
+
+    <div class="tracker-content">
+        {{#each trackedQuests}}
+        <div class="quest-entry" data-quest-id="{{$id}}" data-priority="{{$priority}}">
+            <div class="quest-header">
+                <p class="quest-name">{{$name}}</p>
+                <button class="btn-waypoint" data-action="toggle-waypoint" data-target="{{$id}}">📍</button>
+                <button class="btn-untrack" data-action="untrack" data-target="{{$id}}">×</button>
+            </div>
+            
+            <div class="quest-objectives">
+                {{#each objectives}}
+                <div class="objective" data-complete="{{$complete}}">
+                    <p class="objective-marker">{{#if complete}}●{{else}}○{{/if}}</p>
+                    <p class="objective-text">{{$text}}</p>
+                </div>
+                 {{#if hasProgress}}
+                    <progress class="objective-progress" value="{{$progress}}" max="{{$maxProgress}}"></progress>
+                 {{/if}}
+                {{/each}}
+            </div>
+        </div>
+        {{/each}}
+    </div>
+
+    <div class="tracker-footer">
+        <p class="tracked-count">Tracked: {{$count}}/{{$max}}</p>
+        <button class="btn-add-quest" id="open-quest-log">+ Quest</button>
+    </div>
+</div>

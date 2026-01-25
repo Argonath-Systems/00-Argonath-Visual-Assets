@@ -1,0 +1,8 @@
+{{@component:layouts/character-creation-layout
+    step1Class=completed
+    step2Class=completed
+    step3Class=active
+    backLabel=Back
+    nextLabel=Create Character
+    stepContent=components/character/step3-name.hyuiml
+}}

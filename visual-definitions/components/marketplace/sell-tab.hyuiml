@@ -1,0 +1,74 @@
+<div class="sell-container">
+    
+    <!-- LEFT: Inventory Source (Minecraft Style 9x4) -->
+    <div class="sell-inventory">
+        <p class="section-label">Inventory</p>
+        <div class="inventory-grid-container">
+            <!-- Row 1 -->
+            <div class="inventory-row">
+                <div class="inv-slot"><img src="icons/sword_mithril.png" width="32" height="32"/></div>
+                <div class="inv-slot"><img src="icons/potion_health.png" width="32" height="32"/></div>
+                <div class="inv-slot"><img src="icons/bow_elven.png" width="32" height="32"/></div>
+                <div class="inv-slot"><img src="icons/shield_rohan.png" width="32" height="32"/></div>
+                <div class="inv-slot"><img src="icons/ring_gold.png" width="32" height="32"/></div>
+                <div class="inv-slot"><img src="icons/boots_leather.png" width="32" height="32"/></div>
+                <div class="inv-slot"></div>
+                <div class="inv-slot"></div>
+                <div class="inv-slot"></div>
+            </div>
+            <!-- Row 2 -->
+            <div class="inventory-row">
+                <div class="inv-slot"></div><div class="inv-slot"></div><div class="inv-slot"></div>
+                <div class="inv-slot"></div><div class="inv-slot"></div><div class="inv-slot"></div>
+                <div class="inv-slot"></div><div class="inv-slot"></div><div class="inv-slot"></div>
+            </div>
+            <!-- Row 3 -->
+            <div class="inventory-row">
+                <div class="inv-slot"></div><div class="inv-slot"></div><div class="inv-slot"></div>
+                <div class="inv-slot"></div><div class="inv-slot"></div><div class="inv-slot"></div>
+                <div class="inv-slot"></div><div class="inv-slot"></div><div class="inv-slot"></div>
+            </div>
+             <!-- Row 4 -->
+            <div class="inventory-row">
+                <div class="inv-slot"></div><div class="inv-slot"></div><div class="inv-slot"></div>
+                <div class="inv-slot"></div><div class="inv-slot"></div><div class="inv-slot"></div>
+                <div class="inv-slot"></div><div class="inv-slot"></div><div class="inv-slot"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- RIGHT: Sell Form -->
+    <div class="sell-form-panel">
+        <p class="section-label">Create Listing</p>
+        
+        <div class="drop-target-container">
+             <div class="drop-slot"></div>
+             <p style="font-size: 11; color: #888;">Drag item here to sell</p>
+        </div>
+        
+        <div class="sell-form-row">
+            <p class="sell-form-label">Price</p>
+            <div class="price-input-group">
+                <input type="number" class="c-input" style="flex-weight: 1;" placeholder="0" />
+                <img src="icons/icon_coin_gold.png" width="24" height="24" />
+            </div>
+        </div>
+        
+        <div class="sell-form-row">
+            <p class="sell-form-label">Duration</p>
+            <select class="c-dropdown" style="width: 100%;">
+                <option>12 Hours</option>
+                <option>24 Hours</option>
+                <option>48 Hours</option>
+            </select>
+        </div>
+        
+        <div class="fees-summary">
+            <div class="fee-row"><span>Deposit Fee (refundable)</span><span>50s</span></div>
+            <div class="fee-row"><span>Sales Cut</span><span>5%</span></div>
+        </div>
+        
+        <button class="c-button primary" style="height: 40; margin-top: auto;">List Item</button>
+    </div>
+    
+</div>

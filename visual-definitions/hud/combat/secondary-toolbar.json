@@ -1,0 +1,14 @@
+{
+  "slots": [
+    { "index": 0, "key": "1", "icon": "textures/ui/icons/spell_fireball.png", "cooldown": 0 },
+    { "index": 1, "key": "2", "icon": "textures/ui/icons/spell_ice.png", "cooldown": 5.0 },
+    { "index": 2, "key": "3", "itemId": "hytale:sword", "count": 1, "cooldown": 0 },
+    { "index": 3, "key": "4", "icon": "textures/ui/icons/spell_heal.png", "cooldown": 0 },
+    { "index": 4, "key": "5", "icon": "textures/ui/icons/spell_shield.png", "cooldown": 0 },
+    { "index": 5, "key": "6", "icon": "textures/ui/icons/spell_dash.png", "cooldown": 0 },
+    { "index": 6, "key": "7", "itemId": "hytale:potion_health", "count": 5, "cooldown": 0 },
+    { "index": 7, "key": "8", "icon": "textures/ui/icons/spell_void.png", "cooldown": 12.0 }
+  ],
+  "currentPage": 1,
+  "isLocked": true
+}

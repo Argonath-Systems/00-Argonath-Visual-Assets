@@ -1,0 +1,490 @@
+/* ==========================================================================
+   MARKETPLACE STYLES
+   Module: _marketplace.css
+   
+   Classes for auction house, trading, and economy interfaces.
+   
+   DEPENDENCIES:
+   - tokens.css
+   - _components.css
+   ========================================================================== */
+
+/* ==========================================================================
+   MARKETPLACE PAGE CONTAINER
+   ========================================================================== */
+
+.marketplace-page {
+    anchor-width: 960;
+    anchor-height: 680;
+    background-color: var(--lotr-ink);
+}
+
+.marketplace-layout {
+    flex-weight: 1;
+    layout-mode: Left;
+    gap: 0;
+}
+
+/* ==========================================================================
+   HEADER & TABS
+   ========================================================================== */
+
+.marketplace-header {
+    height: 48;
+    layout-mode: Bottom;
+    padding: 0 16;
+    border-bottom: 2px solid var(--lotr-gold-dark);
+    margin-bottom: 0;
+    justify-content: space-between;
+}
+
+.header-title {
+    font-size: 20;
+    color: var(--lotr-gold);
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 12;
+}
+
+.browser-tabs {
+    layout-mode: Left;
+    gap: 4;
+}
+
+.tab-btn {
+    padding: 10 24;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: var(--lotr-silver);
+    font-size: 14;
+    font-weight: bold;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    margin-bottom: 0;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+}
+
+.tab-btn:hover {
+    background-color: rgba(212, 160, 23, 0.1);
+    color: var(--lotr-gold-light);
+}
+
+.tab-btn.active {
+    background-color: var(--lotr-ink-light);
+    color: var(--lotr-gold);
+    border-top: 1px solid var(--lotr-gold);
+    border-left: 1px solid var(--lotr-gold);
+    border-right: 1px solid var(--lotr-gold);
+    border-bottom: 1px solid var(--lotr-ink-light); /* Mask the bottom border of header */
+    margin-bottom: -2; /* Push down to cover line */
+}
+
+.tab-content-wrapper {
+    background-color: var(--lotr-ink-light);
+    flex-weight: 1;
+    layout-mode: Top;
+    padding: 0;
+}
+
+/* ==========================================================================
+   BROWSE LIST (Left Panel)
+   ========================================================================== */
+
+/* Root Container (Vertical: Search Header + Split Content) */
+.browse-tab-root {
+    width: 100%;
+    flex-weight: 1;
+    layout-mode: Top;
+    background-color: var(--lotr-ink-light);
+}
+
+/* Search Header (Top) */
+.browse-search-header {
+    height: 60;
+    layout-mode: Left;
+    padding: 12 16;
+    background-color: var(--lotr-ink-dark);
+    gap: 12;
+    border-bottom: 1px solid var(--lotr-gold-dark);
+    vertical-align: middle;
+}
+
+.search-wrapper {
+    flex-weight: 1;
+    layout-mode: Left;
+}
+
+/* Split Content (Sidebar + Listings) */
+.browse-content-split {
+    flex-weight: 1;
+    layout-mode: Left;
+    width: 100%;
+}
+
+/* Sidebar (Left) */
+.browse-filter-sidebar {
+    width: 240;
+    layout-mode: Top;
+    padding: 16;
+    gap: 16;
+    background-color: var(--lotr-ink);
+    border-right: 1px solid var(--lotr-gold-dark);
+}
+
+.filter-group {
+    layout-mode: Top;
+    gap: 8;
+}
+
+.filter-label {
+    color: var(--lotr-gold);
+    font-size: 14;
+    font-weight: bold;
+}
+
+.market-dropdown {
+    width: 100%;
+    height: 32;
+    background-color: rgba(0,0,0,0.3);
+    border: 1px solid var(--lotr-gold-dark);
+    color: var(--lotr-silver);
+}
+
+/* Listings Area (Right) */
+.browse-listings-area {
+    flex-weight: 1;
+    layout-mode: Top;
+    padding: 16;
+    gap: 12;
+}
+
+/* Table Header */
+.table-header {
+    layout-mode: Left;
+    padding: 8 12;
+    background-color: rgba(0,0,0,0.4);
+    border-bottom: 1px solid var(--lotr-gold-dark);
+}
+
+.col-header {
+    color: var(--lotr-gold);
+    font-size: 12;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Columns */
+.col-icon { width: 40; }
+.col-item { flex-weight: 1; }
+.col-seller { width: 100; }
+.col-price { width: 80; text-align: right; }
+
+/* Table Body */
+.listing-table {
+    layout-mode: Top;
+    flex-weight: 1;
+    overflow: scroll;
+    background-color: rgba(0,0,0,0.2);
+}
+
+.listing-row {
+    layout-mode: Left;
+    padding: 6 12;
+    height: 48;
+    vertical-align: Center;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.listing-row:hover {
+    background-color: rgba(212, 160, 23, 0.05);
+}
+
+.listing-row.selected {
+    background-color: rgba(212, 160, 23, 0.15);
+    border: 1px solid var(--lotr-gold-dark);
+}
+
+.item-name {
+    font-size: 14;
+    color: white;
+    font-weight: bold;
+}
+
+.item-seller {
+    color: var(--lotr-silver);
+    font-size: 12;
+}
+
+.item-price {
+    color: var(--lotr-gold);
+    font-weight: bold;
+    font-size: 13;
+}
+
+/* ==========================================================================
+   SIDEBAR (Item Details)
+   ========================================================================== */
+
+.browse-sidebar {
+    width: 320; /* Fixed width sidebar */
+    background-color: var(--lotr-ink);
+    border-left: 2px solid var(--lotr-gold-dark);
+    padding: 20;
+    layout-mode: Top;
+    gap: 20;
+}
+
+.detail-header {
+    layout-mode: Left;
+    gap: 16;
+    padding-bottom: 16;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.item-large-icon {
+    width: 64;
+    height: 64;
+    border: 2px solid var(--rarity-common); /* Default, overridden by style */
+}
+
+.item-title-block {
+    layout-mode: Top;
+    justify-content: Center;
+    gap: 4;
+}
+
+.detail-name {
+    font-size: 18;
+    color: white;
+    font-weight: bold;
+}
+
+.detail-type {
+    font-size: 13;
+    color: var(--lotr-silver);
+    font-style: italic;
+}
+
+.detail-stats {
+    padding: 12;
+    background-color: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.05);
+    min-height: 100;
+}
+
+.bid-section {
+    layout-mode: Top;
+    gap: 8;
+    margin-top: auto; /* Push to bottom if container flexes */
+    padding: 16;
+    background-color: rgba(212, 160, 23, 0.05);
+    border: 1px solid var(--lotr-gold-dark);
+}
+
+.current-bid-label {
+    color: var(--lotr-gold);
+    font-size: 12;
+    text-transform: uppercase;
+}
+
+.current-bid-value {
+    font-size: 24;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 8;
+}
+
+.bid-controls {
+    layout-mode: Left;
+    gap: 8;
+    height: 40;
+}
+
+.bid-input {
+    flex-weight: 1;
+    height: 100%;
+}
+
+.bid-button {
+    width: 80;
+    height: 100%;
+    background-color: var(--lotr-gold);
+    color: var(--lotr-ink);
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.marketplace-footer {
+    height: 60;
+    background-color: var(--lotr-ink);
+    border-top: 2px solid var(--lotr-gold-dark);
+    layout-mode: Left;
+    padding: 0 24;
+    vertical-align: Center;
+    justify-content: space-between;
+}
+
+.player-wallet {
+    layout-mode: Left;
+    gap: 8;
+    vertical-align: Center;
+}
+
+.gold-icon {
+    width: 24;
+    height: 24;
+}
+
+.gold-text {
+    font-size: 16;
+    color: var(--lotr-gold-light);
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   SELL TAB
+   ========================================================================== */
+
+.sell-container {
+    layout-mode: Left;
+    width: 100%;
+    height: 100%;
+    padding: 16;
+    gap: 16;
+    /* content centered via margins/padding if needed, 
+       HyUI doesn't support justify-content */
+}
+
+/* Inventory Section (Left) */
+.sell-inventory {
+    width: auto; /* Fit to content */
+    background-color: var(--lotr-ink-light);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 16;
+    layout-mode: Top;
+    gap: 12;
+    height: 100%; /* Fill vertical height */
+}
+
+.inventory-grid-container {
+    layout-mode: Top;
+    gap: 4;
+    padding: 8;
+    background-color: rgba(0,0,0,0.3);
+    border: 1px solid #444;
+}
+
+.inventory-row {
+    layout-mode: Left;
+    gap: 4;
+}
+
+/* Inventory Slot (Fixed size) */
+.inv-slot {
+    width: 48;
+    height: 48;
+    background-color: rgba(60, 60, 60, 0.4);
+    border: 2px solid #222;
+    layout-mode: Top;
+    horizontal-align: center;
+    vertical-align: middle;
+}
+
+.inv-slot:hover {
+    border-color: var(--lotr-gold);
+    background-color: rgba(212, 160, 23, 0.2);
+}
+
+/* Sell Form Panel (Right) */
+.sell-form-panel {
+    width: 320;
+    height: 100%; /* Fill vertical height */
+    background-color: var(--lotr-ink);
+    border: 1px solid var(--lotr-gold-dark);
+    padding: 20;
+    layout-mode: Top;
+    gap: 20;
+}
+
+.drop-target-container {
+    layout-mode: Top;
+    horizontal-align: Center;
+    gap: 8;
+    padding: 20;
+    background-color: rgba(0,0,0,0.3);
+    border: 1px dashed var(--lotr-gold);
+    margin-bottom: 10;
+}
+
+.drop-slot {
+    width: 80;
+    height: 80;
+    background-color: rgba(0,0,0,0.5);
+    border: 2px solid var(--lotr-silver);
+}
+
+.sell-form-row {
+    layout-mode: Top;
+    gap: 6;
+}
+
+.sell-form-label {
+    color: var(--lotr-silver);
+    font-size: 12;
+}
+
+.price-input-group {
+    layout-mode: Left;
+    gap: 8;
+}
+
+.fees-summary {
+    background-color: rgba(255, 0, 0, 0.05);
+    padding: 10;
+    border: 1px solid rgba(255, 0, 0, 0.1);
+    layout-mode: Top;
+    gap: 4;
+}
+
+.fee-row {
+    layout-mode: Left;
+    justify-content: space-between;
+    font-size: 11;
+    color: #aaa;
+}
+
+/* ==========================================================================
+   MY BIDS / HISTORY TAB
+   ========================================================================== */
+   
+.history-container {
+    layout-mode: Top;
+    padding: 16;
+    gap: 24;
+    width: 100%;
+    height: 100%;
+}
+
+.history-section {
+    flex-weight: 1;
+    layout-mode: Top;
+    gap: 8;
+}
+
+.status-badge {
+    padding: 4 8;
+    background-color: #333;
+    border-radius: 4px;
+    font-size: 10;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-winning { background-color: var(--color-success); color: white; }
+.status-outbid { background-color: var(--color-danger); color: white; }
+.status-sold { background-color: var(--lotr-gold); color: black; }
+.status-expired { background-color: #555; color: #aaa; }
+

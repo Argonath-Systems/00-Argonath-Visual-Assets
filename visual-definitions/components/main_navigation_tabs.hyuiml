@@ -1,0 +1,4 @@
+<nav id="main-panel-tabs" class="tabs" 
+    data-tabs="inventory:Inventory,quest:Quest,social:Social,faction:Faction,map:Map,work:Work,dungeon:Dungeon,more:More"
+    data-selected="inventory">
+</nav>

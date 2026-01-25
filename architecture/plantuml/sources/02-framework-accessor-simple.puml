@@ -1,0 +1,32 @@
+@startuml
+skinparam componentStyle rectangle
+skinparam backgroundColor #FEFEFE
+skinparam component {
+    BackgroundColor<<framework>> #85C1E2
+    BorderColor #3C7FC0
+}
+
+title Accessor API - Component Architecture
+
+package "SF-01: Accessor API" <<framework>> {
+    [Player Accessor] as PA
+    [Item Accessor] as IA
+    [World Accessor] as WA
+    [Entity Accessor] as EA
+    [Event System] as ES
+    [DTO Models] as DTO
+}
+
+note right of PA
+  Platform-agnostic interfaces
+  Zero Hytale imports
+  Dependency injection ready
+end note
+
+PA --> DTO
+IA --> DTO
+WA --> DTO
+EA --> DTO
+ES --> DTO
+
+@enduml

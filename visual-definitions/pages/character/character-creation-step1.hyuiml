@@ -1,0 +1,6 @@
+{{@component:layouts/character-creation-layout
+    step1Class=active
+    backLabel=Cancel
+    nextLabel=Next →
+    stepContent=components/character/step1-race.hyuiml
+}}

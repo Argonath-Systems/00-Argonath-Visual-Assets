@@ -1,0 +1,36 @@
+@startuml
+skinparam componentStyle rectangle
+skinparam backgroundColor #FEFEFE
+skinparam component {
+    BackgroundColor<<framework>> #85C1E2
+    BorderColor #3C7FC0
+}
+
+title Objective Tracking - Component Architecture
+
+package "SF-04: Objective Tracking Library" <<framework>> {
+    [Objective Interface] as OI
+    [Built-in Types] as BT
+    [Kill Objective] as KILL
+    [Gather Objective] as GATHER
+    [Explore Objective] as EXPLORE
+    [Registry & Events] as REG
+    [YAML Config] as YAML
+    [Custom Registration] as CUSTOM
+}
+
+note right of OI
+  Tracks quest objectives
+  Kill, gather, explore types
+  Event-driven updates
+end note
+
+BT --> OI
+KILL --> BT
+GATHER --> BT
+EXPLORE --> BT
+REG --> OI
+YAML --> OI
+CUSTOM --> REG
+
+@enduml

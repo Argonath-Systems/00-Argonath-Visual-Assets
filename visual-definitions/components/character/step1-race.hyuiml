@@ -1,0 +1,72 @@
+<div class="layout-split-panel">
+    
+    <!-- Left: Selection Panel -->
+    <div class="selection-panel">
+        <p class="panel-title">CHOOSE YOUR RACE</p>
+        
+        <div class="carousel-wrapper">
+            <button class="nav-arrow" id="race-prev">&lt;</button>
+
+            <div class="character-carousel">
+                <div class="race-option selected" id="select-race-elf" style="min-width: 100px;">
+                    <div class="race-icon-wrapper">
+                        <img class="race-icon" src="icons/race_elf.png" />
+                    </div>
+                    <p class="race-name">Elf</p>
+                </div>
+                
+                <div class="race-option" id="select-race-dwarf" style="min-width: 100px;">
+                    <div class="race-icon-wrapper">
+                        <img class="race-icon" src="icons/race_dwarf.png" />
+                    </div>
+                    <p class="race-name">Dwarf</p>
+                </div>
+                
+                <div class="race-option" id="select-race-human" style="min-width: 100px;">
+                    <div class="race-icon-wrapper">
+                        <img class="race-icon" src="icons/race_human.png" />
+                    </div>
+                    <p class="race-name">Human</p>
+                </div>
+                
+                <div class="race-option" id="select-race-hobbit" style="min-width: 100px;">
+                    <div class="race-icon-wrapper">
+                        <img class="race-icon" src="icons/race_hobbit.png" />
+                    </div>
+                    <p class="race-name">Hobbit</p>
+                </div>
+                
+                <div class="race-option" id="select-race-orc" style="min-width: 100px;">
+                    <div class="race-icon-wrapper">
+                        <img class="race-icon" src="icons/race_orc.png" />
+                    </div>
+                    <p class="race-name">Orc</p>
+                </div>
+            </div>
+
+            <button class="nav-arrow" id="race-next">&gt;</button>
+        </div>
+    </div>
+    
+    <!-- Right: Preview Panel -->
+    <div class="preview-panel">
+        <div class="preview-model">
+            <img class="avatar-preview" src="icons/preview_elf.png" />
+        </div>
+        
+        <div class="preview-info">
+            <p class="preview-title">Elf</p>
+            <p class="preview-description">Graceful and immortal, Elves are masters of archery and magic. They possess keen senses and a deep connection to nature.</p>
+            
+            <div class="bonus-list">
+                <p class="bonus-header">Racial Bonuses:</p>
+                <div style="layout-mode: Top; gap: 4;">
+                    <div class="chip-button" style="cursor: default;">+20 Agility</div>
+                    <div class="chip-button" style="cursor: default;">Night Vision</div>
+                    <div class="chip-button" style="cursor: default;">Forest Speed</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>

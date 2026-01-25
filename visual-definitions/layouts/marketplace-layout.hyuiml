@@ -1,0 +1,45 @@
+<!-- ==========================================================================
+     SHARED LAYOUT: Marketplace (Refactored for LOTR Theme)
+     ========================================================================== -->
+
+<div class="page-overlay" style="width: 100%; height: 100%; layout-mode: Center;">
+    
+    <!-- Main Container -->
+    <div class="container marketplace-page" data-hyui-title="MARKETPLACE">
+        <div class="container-contents marketplace-layout">
+            
+            <!-- Header & Tab Navigation -->
+            <div class="marketplace-header" style="justify-content: flex-start;">
+                <!-- Title removed to prevent duplication with window title -->
+                <nav class="browser-tabs" id="marketplace-tabs">
+                    <button class="tab-btn {{#if activeTab == "browse"}}active{{/if}}" data-tab="browse">Browse</button>
+                    <button class="tab-btn {{#if activeTab == "sell"}}active{{/if}}" data-tab="sell">Sell</button>
+                    <button class="tab-btn {{#if activeTab == "history"}}active{{/if}}" data-tab="history">My Bids</button>
+                </nav>
+            </div>
+            
+            <!-- Tab Content -->
+            <div class="tab-content-wrapper" id="tab-content">
+                {{#if activeTab == "browse"}}
+                    {{@component:components/marketplace/browse-tab.hyuiml}}
+                {{/if}}
+                {{#if activeTab == "sell"}}
+                    {{@component:components/marketplace/sell-tab.hyuiml}}
+                {{/if}}
+                {{#if activeTab == "history"}}
+                    {{@component:components/marketplace/my-bids-tab.hyuiml}}
+                {{/if}}
+            </div>
+            
+            <!-- Footer -->
+            <div class="marketplace-footer">
+                <div class="player-wallet">
+                    <img src="icons/icon_coin_gold.png" class="gold-icon"/>
+                    <span class="gold-text">{{$playerGold}}</span> 
+                </div>
+                <button id="btn-close" class="c-button secondary">Close</button>
+            </div>
+            
+        </div>
+    </div>
+</div>
