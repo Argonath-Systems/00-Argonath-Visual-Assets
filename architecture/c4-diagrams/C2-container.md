@@ -13,7 +13,7 @@ updated: 2026-01-17
 # C2: Container Diagram
 
 > [!abstract] Overview
-> The Container diagram shows the high-level technical building blocks of the **Lord of the Tales** system. Each container is a separately deployable/runnable unit that executes code or stores data.
+> The Container diagram shows the high-level technical building blocks of the **Argonath Systems** system. Each container is a separately deployable/runnable unit that executes code or stores data.
 
 ---
 
@@ -21,11 +21,11 @@ updated: 2026-01-17
 
 ```mermaid
 C4Container
-    title Container Diagram - Lord of the Tales
+    title Container Diagram - Argonath Systems
 
     Person(player, "Player", "Hytale player on LOTR server")
 
-    System_Boundary(lotr, "Lord of the Tales System") {
+    System_Boundary(lotr, "Argonath Systems System") {
         Container(lotr_core, "LOTR Core", "Java", "Full Lord of the Rings experience: World Gen, Combat, Factions, Quests")
         
         Container(sm_quest_book, "Quest Book Lite", "Java/Standalone Mod", "Quest journal and tracking UI")
@@ -100,7 +100,7 @@ C4Container
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────┐
-│                                  LORD OF THE TALES SYSTEM                               │
+│                                  ARGONATH SYSTEMS SYSTEM                               │
 ├─────────────────────────────────────────────────────────────────────────────────────────┤
 │                                                                                         │
 │  ┌───────────────────────────────────────────────────────────────────────────────────┐ │

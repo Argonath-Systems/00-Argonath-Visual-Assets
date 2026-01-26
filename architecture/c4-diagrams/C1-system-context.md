@@ -13,7 +13,7 @@ updated: 2026-01-17
 # C1: System Context Diagram
 
 > [!abstract] Overview
-> The System Context diagram shows the **Lord of the Tales** system as a whole and its relationships with external actors and systems. This is the highest level of abstraction in the C4 model.
+> The System Context diagram shows the **Argonath Systems** system as a whole and its relationships with external actors and systems. This is the highest level of abstraction in the C4 model.
 
 ---
 
@@ -21,14 +21,14 @@ updated: 2026-01-17
 
 ```mermaid
 C4Context
-    title System Context Diagram - Lord of the Tales
+    title System Context Diagram - Argonath Systems
 
     Person(player, "Player", "A user playing on a LOTR-themed Hytale server")
     Person(modder, "Mod Developer", "Developer creating mods using LOTR libraries")
     Person(admin, "Server Administrator", "Manages and configures the game server")
     Person(creator, "Content Creator", "Creates quests, items, and world content")
 
-    System(lotr, "Lord of the Tales", "Comprehensive LOTR-themed modded experience for Hytale with reusable standalone mods")
+    System(lotr, "Argonath Systems", "Comprehensive LOTR-themed modded experience for Hytale with reusable standalone mods")
 
     System_Ext(hytale, "Hytale Game Engine", "The game platform providing core gameplay, rendering, and networking")
     System_Ext(curseforge, "CurseForge", "Mod distribution and monetization platform")
@@ -71,7 +71,7 @@ C4Context
 │                                                                             │
 │                        ╔═══════════════════════════════════╗                │
 │                        ║                                   ║                │
-│                        ║      LORD OF THE TALES            ║                │
+│                        ║      ARGONATH SYSTEMS            ║                │
 │                        ║                                   ║                │
 │                        ║   • Comprehensive LOTR Experience ║                │
 │                        ║   • Reusable Standalone Mods      ║                │
@@ -128,7 +128,7 @@ C4Context
 
 ### Hytale Game Engine
 - **Type**: Game Platform
-- **Relationship**: Lord of the Tales runs as mods on Hytale
+- **Relationship**: Argonath Systems runs as mods on Hytale
 - **Protocol**: Hytale Modding API (Java-based)
 - **Criticality**: Essential - cannot function without it
 - **Risk**: API is Alpha/Pre-release - will change significantly
@@ -161,7 +161,7 @@ C4Context
 ## Scope Definition
 
 ### In Scope
-- All Lord of the Tales game systems
+- All Argonath Systems game systems
 - All standalone framework libraries
 - All standalone mods for CurseForge
 - Platform abstraction layer
@@ -211,7 +211,7 @@ C4Context
 
 ## Related Diagrams
 
-- [C2: Container Diagram](C2-container.md) - Zooms into Lord of the Tales system
+- [C2: Container Diagram](C2-container.md) - Zooms into Argonath Systems system
 - [C3: Component Diagram](C3-component.md) - Zooms into individual containers
 
 ---

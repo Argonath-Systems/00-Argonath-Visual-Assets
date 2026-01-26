@@ -1,7 +1,7 @@
 # Visual UI/HUD Component Index
 
 > [!abstract] Overview
-> This directory contains comprehensive visual definitions for all UI/HUD elements across the Lord of the Tales server. Each definition specifies components, widgets, pages, dependencies, and theming requirements for HTML+CSS implementation (via HyUI).
+> This directory contains comprehensive visual definitions for all UI/HUD elements across the Argonath Systems server. Each definition specifies components, widgets, pages, dependencies, and theming requirements for HTML+CSS implementation (via HyUI).
 
 ## � Directory Structure
 

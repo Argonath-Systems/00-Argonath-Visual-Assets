@@ -13,7 +13,7 @@ updated: 2026-01-17
 # C4 Architecture Documentation
 
 > [!abstract] Overview
-> This folder contains C4 model diagrams for the **Lord of the Tales** project. The C4 model provides a hierarchical way to visualize software architecture at different levels of abstraction.
+> This folder contains C4 model diagrams for the **Argonath Systems** project. The C4 model provides a hierarchical way to visualize software architecture at different levels of abstraction.
 
 ## C4 Model Levels
 
@@ -45,7 +45,7 @@ updated: 2026-01-17
 ### Dependency Flow
 
 ```
-Lord of the Tales (Full Experience)
+Argonath Systems (Full Experience)
          │
          ▼
 Standalone Mods (Quest Book, Loot, PoE Systems)

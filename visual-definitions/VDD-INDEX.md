@@ -1,6 +1,6 @@
 # Visual Definition Documents - Index
 
-> Master index of all HyUIML visual definition documents for Lord of the Tales.
+> Master index of all HyUIML visual definition documents for Argonath Systems.
 
 ## Overview
 

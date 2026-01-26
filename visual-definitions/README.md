@@ -1,6 +1,6 @@
 # Visual Design Definitions
 
-This directory contains the Visual Design Documents (VDD) for the **Lord of the Tales** project.
+This directory contains the Visual Design Documents (VDD) for the **Argonath Systems** project.
 
 Each file corresponds to a major functional specification and defines the required User Interface (UI) elements, HUD components, menus, and interaction flows.
 

@@ -1,6 +1,6 @@
 # Comprehensive Implementation Plan
 
-> Detailed technical specification for implementing the core UI systems of Lord of the Tales using HyUIML and Java.
+> Detailed technical specification for implementing the core UI systems of Argonath Systems using HyUIML and Java.
 
 ## Global Technical Standards
 
@@ -81,7 +81,7 @@ public void openCharacterSelection(PlayerRef player, List<CharacterData> charact
     // ... set logic for selected character ...
 
     PageBuilder.pageForPlayer(player)
-        .withTitle("Lord of the Tales")
+        .withTitle("Argonath Systems")
         .fromTemplate("visual/pages/character/character-selection.hyuiml", template)
         // Event Listeners
         .addEventListener("btn-create-new", CustomUIEventBindingType.Activating, (data, ctx) -> {
