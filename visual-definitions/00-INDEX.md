@@ -253,7 +253,7 @@ HyUI-specific considerations, performance notes
 ### Related Architecture Specs
 - [[SF-10-unified-ui-framework]] - UI Framework (if implemented)
 - [[SF-09-text-styling-library]] - Text formatting
-- [[00-project-overview]] - Overall architecture
+- [[../../00-Argonath-Specifications/00-Architecture/00-index|Architecture Index]] - Overall architecture
 
 ### Implementation Mapping
 - **HTML Templates**: `projects/mods/*/src/main/resources/ui/*.html`

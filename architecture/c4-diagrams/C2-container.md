@@ -319,7 +319,7 @@ public class HytaleAdapterPlugin {
 
 ## Related Documents
 
-- [[00-project-overview|Project Overview]]
+- [[../../00-Argonath-Specifications/00-Architecture/00-index|Architecture Index]]
 - [[standalone-framework/SF-00-index|Standalone Framework Index]]
 - [[standalone-adapter/SA-00-index|Standalone Adapter Index]]
 - [[standalone-mods/SM-00-index|Standalone Mods Index]]

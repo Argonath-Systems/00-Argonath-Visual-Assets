@@ -218,5 +218,5 @@ C4Context
 
 ## Related Documents
 
-- [[00-project-overview|Project Overview]]
-- [[17-platform-abstraction|Platform Abstraction Layer]]
+- [[../../00-Argonath-Specifications/00-Architecture/00-index|Architecture Index]]
+- [[../../00-Argonath-Specifications/00-Architecture/SF-01-accessor-api|Platform Abstraction & Accessor API]]

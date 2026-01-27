@@ -88,8 +88,8 @@ All diagrams use **Mermaid** syntax for compatibility with GitHub, GitLab, Obsid
 
 ## Related Documents
 
-- [[00-project-overview|Project Overview]]
-- [[17-platform-abstraction|Platform Abstraction Layer]]
+- [[../../00-Argonath-Specifications/00-Architecture/00-index|Architecture Index]]
+- [[../../00-Argonath-Specifications/00-Architecture/SF-01-accessor-api|Platform Abstraction & Accessor API]]
 - [[standalone-framework/SF-00-index|Standalone Framework Index]]
 - [[standalone-adapter/SA-00-index|Standalone Adapter Index]]
 - [[standalone-mods/SM-00-index|Standalone Mods Index]]

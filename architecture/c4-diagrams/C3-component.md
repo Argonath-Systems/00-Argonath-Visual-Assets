@@ -776,7 +776,7 @@ C4Component
 
 ## Related Documents
 
-- [[00-project-overview|Project Overview]]
+- [[../../00-Argonath-Specifications/00-Architecture/00-index|Architecture Index]]
 - [[standalone-framework/SF-01-accessor-api|SF-01: Accessor API]]
 - [[standalone-framework/SF-02-core-lib|SF-02: Core Library]]
 - [[standalone-framework/SF-03-condition-framework|SF-03: Condition Framework]]
