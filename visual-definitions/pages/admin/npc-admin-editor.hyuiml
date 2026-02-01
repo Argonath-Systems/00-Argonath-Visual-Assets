@@ -1,0 +1,406 @@
+<div class="container npc-admin-editor" data-hyui-title="NPC Editor">
+    
+    <!-- Title Bar -->
+    <div class="container-title">
+        <p class="title">NPC EDITOR</p>
+        <p class="npc-id">- {{$npcId}}</p>
+        <div class="title-actions">
+            <button id="btn-save" class="c-button primary">Save</button>
+            <button id="btn-close" class="close-btn">×</button>
+        </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-navigation">
+        <button id="tab-general" class="tab-btn active" data-tab="general">General</button>
+        <button id="tab-appearance" class="tab-btn" data-tab="appearance">Appearance</button>
+        <button id="tab-behavior" class="tab-btn" data-tab="behavior">Behavior</button>
+        <button id="tab-dialogue" class="tab-btn" data-tab="dialogue">Dialogue</button>
+        <button id="tab-trade" class="tab-btn" data-tab="trade">Trade</button>
+        <button id="tab-spawn" class="tab-btn" data-tab="spawn">Spawn</button>
+    </div>
+
+    <!-- Editor Body -->
+    <div class="editor-body">
+        
+        <!-- General Tab -->
+        <div id="panel-general" class="tab-panel active">
+            <div class="section">
+                <p class="section-title">Identity</p>
+                <div class="form-group">
+                    <label for="npc-id">NPC ID:</label>
+                    <input id="npc-id" type="text" value="{{$npc.id}}" readonly="true" class="input-readonly"/>
+                    <p class="help-text">Unique identifier (cannot be changed)</p>
+                </div>
+                <div class="form-group">
+                    <label for="npc-name">Display Name:</label>
+                    <input id="npc-name" type="text" value="{{$npc.displayName}}" placeholder="NPC Name"/>
+                </div>
+                <div class="form-group">
+                    <label for="npc-profession">Profession:</label>
+                    <select id="npc-profession" class="form-select">
+                        {{#each professions}}
+                        <option value="{{$value}}" selected="{{$selected}}">{{$label}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+            </div>
+            
+            <div class="section">
+                <p class="section-title">Social Status</p>
+                <div class="form-group">
+                    <label for="npc-wealth">Wealth Level:</label>
+                    <div class="wealth-slider">
+                        <input id="npc-wealth" type="range" min="0" max="5" value="{{$npc.wealthLevel}}"/>
+                        <span class="wealth-value">{{$npc.wealthLevel}}</span>
+                        <span class="wealth-label">{{$npc.wealthTier}}</span>
+                    </div>
+                    <div class="wealth-scale">
+                        <span>Destitute</span>
+                        <span>Poor</span>
+                        <span>Working</span>
+                        <span>Middle</span>
+                        <span>Wealthy</span>
+                        <span>Noble</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="npc-faction">Faction:</label>
+                    <select id="npc-faction" class="form-select">
+                        <option value="">None</option>
+                        {{#each factions}}
+                        <option value="{{$value}}" selected="{{$selected}}">{{$label}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+            </div>
+            
+            <div class="section">
+                <p class="section-title">Backstory</p>
+                <div class="form-group full-width">
+                    <label for="npc-backstory">Background:</label>
+                    <textarea id="npc-backstory" rows="4" placeholder="Enter NPC backstory...">{{$npc.backstory}}</textarea>
+                    <p class="help-text">Used for dialogue context and AI generation</p>
+                </div>
+            </div>
+            
+            <div class="section">
+                <p class="section-title">Flags</p>
+                <div class="form-row">
+                    <div class="form-group checkbox-group">
+                        <input id="npc-invulnerable" type="checkbox" checked="{{$npc.invulnerable}}"/>
+                        <label for="npc-invulnerable">Invulnerable</label>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input id="npc-interactable" type="checkbox" checked="{{$npc.interactable}}"/>
+                        <label for="npc-interactable">Interactable</label>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input id="npc-persistent" type="checkbox" checked="{{$npc.persistent}}"/>
+                        <label for="npc-persistent">Persistent</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Appearance Tab -->
+        <div id="panel-appearance" class="tab-panel">
+            <div class="section">
+                <p class="section-title">Model & Skin</p>
+                <div class="form-group">
+                    <label for="npc-model">Entity Model:</label>
+                    <select id="npc-model" class="form-select">
+                        <option value="human_male">Human (Male)</option>
+                        <option value="human_female">Human (Female)</option>
+                        <option value="elf_male">Elf (Male)</option>
+                        <option value="elf_female">Elf (Female)</option>
+                        <option value="dwarf_male">Dwarf (Male)</option>
+                        <option value="dwarf_female">Dwarf (Female)</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="npc-skin">Skin Path:</label>
+                    <input id="npc-skin" type="text" value="{{$npc.skinPath}}" placeholder="argonath:textures/npc/..."/>
+                    <button id="btn-browse-skin" class="c-button">Browse</button>
+                </div>
+            </div>
+            
+            <div class="section">
+                <p class="section-title">Preview</p>
+                <div class="model-preview">
+                    <div class="preview-container">
+                        <!-- 3D model preview would render here -->
+                        <p class="placeholder-text">Model Preview</p>
+                    </div>
+                    <div class="preview-controls">
+                        <button id="btn-rotate-left" class="c-button">◀</button>
+                        <button id="btn-rotate-right" class="c-button">▶</button>
+                        <button id="btn-zoom-in" class="c-button">+</button>
+                        <button id="btn-zoom-out" class="c-button">−</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <p class="section-title">Equipment</p>
+                <div class="equipment-grid">
+                    <div class="equipment-slot" data-slot="head">
+                        <p class="slot-label">Head</p>
+                        <div class="slot-icon">{{$npc.equipment.head}}</div>
+                    </div>
+                    <div class="equipment-slot" data-slot="chest">
+                        <p class="slot-label">Chest</p>
+                        <div class="slot-icon">{{$npc.equipment.chest}}</div>
+                    </div>
+                    <div class="equipment-slot" data-slot="legs">
+                        <p class="slot-label">Legs</p>
+                        <div class="slot-icon">{{$npc.equipment.legs}}</div>
+                    </div>
+                    <div class="equipment-slot" data-slot="feet">
+                        <p class="slot-label">Feet</p>
+                        <div class="slot-icon">{{$npc.equipment.feet}}</div>
+                    </div>
+                    <div class="equipment-slot" data-slot="mainhand">
+                        <p class="slot-label">Main Hand</p>
+                        <div class="slot-icon">{{$npc.equipment.mainhand}}</div>
+                    </div>
+                    <div class="equipment-slot" data-slot="offhand">
+                        <p class="slot-label">Off Hand</p>
+                        <div class="slot-icon">{{$npc.equipment.offhand}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Behavior Tab -->
+        <div id="panel-behavior" class="tab-panel">
+            <div class="section">
+                <p class="section-title">AI Behavior</p>
+                <div class="form-group">
+                    <label for="npc-ai-type">Behavior Type:</label>
+                    <select id="npc-ai-type" class="form-select">
+                        <option value="stationary">Stationary</option>
+                        <option value="patrol">Patrol</option>
+                        <option value="wander">Wander</option>
+                        <option value="schedule">Schedule-based</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="npc-behavior-tree">Behavior Tree:</label>
+                    <input id="npc-behavior-tree" type="text" value="{{$npc.behaviorTree}}" placeholder="argonath:behaviors/..."/>
+                    <button id="btn-browse-behavior" class="c-button">Browse</button>
+                </div>
+            </div>
+            
+            <div class="section">
+                <p class="section-title">Schedule</p>
+                <div class="schedule-editor">
+                    <div class="schedule-row" data-time="morning">
+                        <span class="time-label">Morning (6:00-12:00)</span>
+                        <input type="text" value="{{$npc.schedule.morning}}" placeholder="Location/Activity"/>
+                    </div>
+                    <div class="schedule-row" data-time="afternoon">
+                        <span class="time-label">Afternoon (12:00-18:00)</span>
+                        <input type="text" value="{{$npc.schedule.afternoon}}" placeholder="Location/Activity"/>
+                    </div>
+                    <div class="schedule-row" data-time="evening">
+                        <span class="time-label">Evening (18:00-22:00)</span>
+                        <input type="text" value="{{$npc.schedule.evening}}" placeholder="Location/Activity"/>
+                    </div>
+                    <div class="schedule-row" data-time="night">
+                        <span class="time-label">Night (22:00-6:00)</span>
+                        <input type="text" value="{{$npc.schedule.night}}" placeholder="Location/Activity"/>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <p class="section-title">Combat</p>
+                <div class="form-row">
+                    <div class="form-group checkbox-group">
+                        <input id="npc-hostile" type="checkbox" checked="{{$npc.hostile}}"/>
+                        <label for="npc-hostile">Hostile</label>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input id="npc-can-flee" type="checkbox" checked="{{$npc.canFlee}}"/>
+                        <label for="npc-can-flee">Can Flee</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="npc-aggro-range">Aggro Range:</label>
+                    <input id="npc-aggro-range" type="number" value="{{$npc.aggroRange}}" min="0" max="50"/>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dialogue Tab -->
+        <div id="panel-dialogue" class="tab-panel">
+            <div class="section">
+                <p class="section-title">Dialogue Configuration</p>
+                <div class="form-group">
+                    <label for="npc-dialogue-tree">Dialogue Tree:</label>
+                    <input id="npc-dialogue-tree" type="text" value="{{$npc.dialogTree}}" placeholder="argonath:dialogues/..."/>
+                    <button id="btn-browse-dialogue" class="c-button">Browse</button>
+                    <button id="btn-edit-dialogue" class="c-button">Edit in Designer</button>
+                </div>
+                <div class="form-group">
+                    <label for="npc-greeting">Default Greeting:</label>
+                    <input id="npc-greeting" type="text" value="{{$npc.greeting}}" placeholder="Hello, traveler!"/>
+                </div>
+            </div>
+            
+            <div class="section">
+                <p class="section-title">Voice</p>
+                <div class="form-group">
+                    <label for="npc-voice-type">Voice Type:</label>
+                    <select id="npc-voice-type" class="form-select">
+                        <option value="none">None</option>
+                        <option value="tts">Text-to-Speech</option>
+                        <option value="recorded">Recorded Audio</option>
+                    </select>
+                </div>
+                {{#if npc.voiceType == 'tts'}}
+                <div class="form-group">
+                    <label for="npc-tts-voice">TTS Voice:</label>
+                    <select id="npc-tts-voice" class="form-select">
+                        {{#each ttsVoices}}
+                        <option value="{{$value}}" selected="{{$selected}}">{{$label}}</option>
+                        {{/each}}
+                    </select>
+                    <button id="btn-preview-voice" class="c-button">Preview</button>
+                </div>
+                {{/if}}
+            </div>
+            
+            <div class="section">
+                <p class="section-title">AI Generation</p>
+                <div class="form-group checkbox-group">
+                    <input id="npc-ai-dialogue" type="checkbox" checked="{{$npc.aiDialogue}}"/>
+                    <label for="npc-ai-dialogue">Enable AI-generated responses</label>
+                </div>
+                <div class="form-group">
+                    <label for="npc-personality">Personality Prompt:</label>
+                    <textarea id="npc-personality" rows="3" placeholder="Describe the NPC's personality for AI generation...">{{$npc.personalityPrompt}}</textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trade Tab -->
+        <div id="panel-trade" class="tab-panel">
+            <div class="section">
+                <p class="section-title">Vendor Configuration</p>
+                <div class="form-group checkbox-group">
+                    <input id="npc-is-vendor" type="checkbox" checked="{{$npc.isVendor}}"/>
+                    <label for="npc-is-vendor">Is Vendor</label>
+                </div>
+                
+                {{#if npc.isVendor}}
+                <div class="form-group">
+                    <label for="npc-shop-id">Shop ID:</label>
+                    <input id="npc-shop-id" type="text" value="{{$npc.shopId}}" placeholder="argonath:shops/..."/>
+                    <button id="btn-edit-shop" class="c-button">Edit Shop</button>
+                </div>
+                <div class="form-group">
+                    <label for="npc-currency">Currency:</label>
+                    <select id="npc-currency" class="form-select">
+                        {{#each currencies}}
+                        <option value="{{$value}}" selected="{{$selected}}">{{$label}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="npc-restock">Restock Interval:</label>
+                    <input id="npc-restock" type="text" value="{{$npc.restockInterval}}" placeholder="24h"/>
+                </div>
+                {{/if}}
+            </div>
+            
+            <div class="section">
+                <p class="section-title">Loot Table</p>
+                <div class="form-group">
+                    <label for="npc-loot-table">Loot Table:</label>
+                    <input id="npc-loot-table" type="text" value="{{$npc.lootTable}}" placeholder="argonath:loot/npc/..."/>
+                    <button id="btn-edit-loot" class="c-button">Edit</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Spawn Tab -->
+        <div id="panel-spawn" class="tab-panel">
+            <div class="section">
+                <p class="section-title">Spawn Configuration</p>
+                <div class="form-group">
+                    <label for="npc-spawn-world">World:</label>
+                    <select id="npc-spawn-world" class="form-select">
+                        {{#each worlds}}
+                        <option value="{{$value}}" selected="{{$selected}}">{{$label}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="form-row coordinates">
+                    <div class="form-group">
+                        <label for="npc-spawn-x">X:</label>
+                        <input id="npc-spawn-x" type="number" value="{{$npc.spawn.x}}"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="npc-spawn-y">Y:</label>
+                        <input id="npc-spawn-y" type="number" value="{{$npc.spawn.y}}"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="npc-spawn-z">Z:</label>
+                        <input id="npc-spawn-z" type="number" value="{{$npc.spawn.z}}"/>
+                    </div>
+                    <button id="btn-use-player-loc" class="c-button">Use My Location</button>
+                </div>
+                <div class="form-group">
+                    <label for="npc-spawn-yaw">Facing (Yaw):</label>
+                    <input id="npc-spawn-yaw" type="number" value="{{$npc.spawn.yaw}}" min="0" max="360"/>
+                </div>
+            </div>
+            
+            <div class="section">
+                <p class="section-title">Respawn Settings</p>
+                <div class="form-group checkbox-group">
+                    <input id="npc-respawn" type="checkbox" checked="{{$npc.respawn}}"/>
+                    <label for="npc-respawn">Auto-respawn on death</label>
+                </div>
+                <div class="form-group">
+                    <label for="npc-respawn-delay">Respawn Delay:</label>
+                    <input id="npc-respawn-delay" type="text" value="{{$npc.respawnDelay}}" placeholder="5m"/>
+                </div>
+            </div>
+            
+            <div class="section">
+                <p class="section-title">Quick Actions</p>
+                <div class="action-buttons">
+                    {{#if npc.isSpawned}}
+                    <button id="btn-teleport-to" class="c-button">Teleport To NPC</button>
+                    <button id="btn-despawn-npc" class="c-button danger">Despawn</button>
+                    {{else}}
+                    <button id="btn-spawn-npc" class="c-button success">Spawn Now</button>
+                    <button id="btn-spawn-here" class="c-button">Spawn at My Location</button>
+                    {{/if}}
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Footer -->
+    <div class="editor-footer">
+        <div class="footer-info">
+            <span class="modified-indicator" data-modified="{{$isModified}}">
+                {{#if $isModified}}● Unsaved Changes{{/if}}
+            </span>
+            <span class="last-saved">Last saved: {{$lastSaved}}</span>
+        </div>
+        <div class="footer-actions">
+            <button id="btn-cancel" class="c-button">Cancel</button>
+            <button id="btn-apply" class="c-button">Apply</button>
+            <button id="btn-save-close" class="c-button primary">Save & Close</button>
+        </div>
+    </div>
+
+</div>

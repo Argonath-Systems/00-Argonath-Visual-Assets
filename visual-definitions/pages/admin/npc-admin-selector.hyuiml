@@ -1,0 +1,175 @@
+<div class="container npc-admin-selector" data-hyui-title="NPC Selector">
+    
+    <!-- Title Bar -->
+    <div class="container-title">
+        <p class="title">NPC ADMINISTRATION</p>
+        <p class="subtitle">- Selector</p>
+        <button id="btn-close" class="close-btn">×</button>
+    </div>
+
+    <!-- Search & Filter Toolbar -->
+    <div class="toolbar">
+        <div class="search-section">
+            <input id="npc-search" type="text" placeholder="Search NPCs..." class="search-input"/>
+            <button id="btn-search" class="c-button">Search</button>
+        </div>
+        <div class="filter-section">
+            <label for="filter-status">Status:</label>
+            <select id="filter-status" class="filter-select">
+                <option value="all">All</option>
+                <option value="spawned">Spawned</option>
+                <option value="template">Templates</option>
+            </select>
+            
+            <label for="filter-profession">Profession:</label>
+            <select id="filter-profession" class="filter-select">
+                <option value="all">All</option>
+                {{#each professions}}
+                <option value="{{$value}}">{{$label}}</option>
+                {{/each}}
+            </select>
+            
+            <label for="filter-wealth">Wealth:</label>
+            <select id="filter-wealth" class="filter-select">
+                <option value="all">All</option>
+                <option value="0-1">Poor (0-1)</option>
+                <option value="2-3">Middle (2-3)</option>
+                <option value="4-5">Wealthy (4-5)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="selector-body">
+        
+        <!-- NPC List Panel -->
+        <div class="npc-list-panel">
+            <div class="panel-header">
+                <p class="panel-title">NPCs ({{$npcCount}})</p>
+                <button id="btn-refresh" class="c-button icon-btn" title="Refresh">⟳</button>
+            </div>
+            
+            <div class="npc-list" id="npc-list">
+                {{#each npcs}}
+                <div class="npc-item" data-id="{{$id}}" data-selected="{{$selected}}">
+                    <div class="npc-icon" data-profession="{{$profession}}">
+                        {{#if $isSpawned}}
+                        <span class="status-indicator spawned" title="Spawned">●</span>
+                        {{else}}
+                        <span class="status-indicator template" title="Template">○</span>
+                        {{/if}}
+                    </div>
+                    <div class="npc-info">
+                        <p class="npc-name">{{$displayName}}</p>
+                        <p class="npc-id">{{$id}}</p>
+                        <p class="npc-profession">{{$profession}}</p>
+                    </div>
+                    <div class="npc-wealth" data-level="{{$wealthLevel}}">
+                        <span class="wealth-indicator">{{$wealthLevel}}</span>
+                    </div>
+                </div>
+                {{/each}}
+                
+                {{#if npcs.isEmpty}}
+                <div class="empty-state">
+                    <p class="empty-message">No NPCs match your search criteria.</p>
+                    <button id="btn-create-new" class="c-button">Create New NPC</button>
+                </div>
+                {{/if}}
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <button id="btn-prev" class="c-button" disabled="{{$isFirstPage}}">← Prev</button>
+                <p class="page-info">Page {{$currentPage}} of {{$totalPages}}</p>
+                <button id="btn-next" class="c-button" disabled="{{$isLastPage}}">Next →</button>
+            </div>
+        </div>
+        
+        <!-- Preview Panel -->
+        <div class="preview-panel">
+            <div class="panel-header">
+                <p class="panel-title">PREVIEW</p>
+            </div>
+            
+            {{#if selectedNpc}}
+            <div class="npc-preview">
+                <!-- NPC Visual Preview -->
+                <div class="preview-avatar">
+                    <div class="avatar-placeholder" data-profession="{{$selectedNpc.profession}}">
+                        <!-- 3D model or sprite would render here -->
+                        <p class="avatar-icon">👤</p>
+                    </div>
+                </div>
+                
+                <!-- NPC Details -->
+                <div class="preview-details">
+                    <div class="detail-row">
+                        <span class="detail-label">ID:</span>
+                        <span class="detail-value">{{$selectedNpc.id}}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Name:</span>
+                        <span class="detail-value">{{$selectedNpc.displayName}}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Profession:</span>
+                        <span class="detail-value">{{$selectedNpc.profession}}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Wealth:</span>
+                        <span class="detail-value wealth-{{$selectedNpc.wealthLevel}}">
+                            {{$selectedNpc.wealthTier}} ({{$selectedNpc.wealthLevel}})
+                        </span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Status:</span>
+                        <span class="detail-value status-{{$selectedNpc.status}}">
+                            {{#if $selectedNpc.isSpawned}}Spawned{{else}}Not Spawned{{/if}}
+                        </span>
+                    </div>
+                    {{#if $selectedNpc.location}}
+                    <div class="detail-row">
+                        <span class="detail-label">Location:</span>
+                        <span class="detail-value">{{$selectedNpc.location}}</span>
+                    </div>
+                    {{/if}}
+                    {{#if $selectedNpc.backstory}}
+                    <div class="detail-row full-width">
+                        <span class="detail-label">Backstory:</span>
+                        <p class="detail-value backstory">{{$selectedNpc.backstory}}</p>
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="preview-actions">
+                <button id="btn-edit" class="c-button primary">Edit</button>
+                {{#if $selectedNpc.isSpawned}}
+                <button id="btn-teleport" class="c-button">Teleport To</button>
+                <button id="btn-despawn" class="c-button danger">Despawn</button>
+                {{else}}
+                <button id="btn-spawn" class="c-button success">Spawn Here</button>
+                {{/if}}
+                <button id="btn-clone" class="c-button">Clone</button>
+                <button id="btn-delete" class="c-button danger">Delete</button>
+            </div>
+            {{else}}
+            <div class="empty-preview">
+                <p class="empty-message">Select an NPC from the list to preview.</p>
+                <p class="help-text">Use the search and filters to find NPCs.</p>
+            </div>
+            {{/if}}
+        </div>
+        
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="footer-actions">
+        <button id="btn-create" class="c-button primary">Create New NPC</button>
+        <button id="btn-reload" class="c-button">Reload Definitions</button>
+        <button id="btn-webui" class="c-button">Open WebUI Designer</button>
+    </div>
+
+</div>
