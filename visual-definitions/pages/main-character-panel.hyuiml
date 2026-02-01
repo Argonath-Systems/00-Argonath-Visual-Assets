@@ -14,7 +14,7 @@
 
     <style>
         .tab-sub-navigation {
-            layout-mode: horizontal; 
+            layout-mode: Left; 
             gap: 5px;
             padding: 5px;
             background-color: #000000(0.3);
